@@ -8,6 +8,25 @@ Releases up to `v0.3.1` were tagged in [umccr/docs-platform](https://github.com/
 are in its [changelog](https://github.com/umccr/docs-platform/blob/main/docs/site/changelog.md). This repository has
 the same history, and the tags from `v0.2.0` on the same files.
 
+## Unreleased
+
+A security fix, and a patch release: no site needs a change. None of the sites used what is now refused.
+
+- **Pages must end in `.md`.** MkDocs also publishes `.markdown`, `.mdown`, `.mkdn` and `.mkd` files as pages, but
+  `check` read only `.md` pages, so a `<script>` in one was published. `check` now refuses those files: rename them
+  to `.md`.
+- **`extra.scope` is the platform's.** Material writes it, as it is, into a script on every page, so it could add
+  code to a site's pages. `check` refuses it, as it does `extra.analytics`.
+- **Pages carry no inline script.** Material's three, its storage helpers, colour scheme and content tab scripts, load
+  from the theme's files (`assets/umccr/material-*.js`). docs-platform's Content Security Policy can then refuse
+  inline scripts, once every site is built with this release.
+- **`verify-site` accepts only the theme's scripts.** A page's `<script>` must load one of the theme's or Material's
+  files, byte for byte as the toolkit holds it, or hold Material's configuration data. Before, a page could hold any
+  script, since the theme's were inline.
+- **AWS's documented example keys pass `verify-site`.** The access keys and secret keys in AWS's own documentation,
+  which end in `EXAMPLE` and `EXAMPLEKEY`, look like real ones, and stopped every release of OrcaSonar's pages from
+  2026-12-01. Any other key is still refused.
+
 ## v0.3.2
 
 The first release from this repository, and a patch release: no site needs a change. Bases blocks can filter on the

@@ -86,6 +86,12 @@ def test_documents_are_read_as_utf8_or_not_at_all(data, text):
     assert decode_document(data) == text
 
 
-def test_theme_pages_may_carry_scripts_but_nothing_else():
-    page = '<script>__md_scope=new URL("..",location)</script><a href=x onclick=y()>x</a>'
-    assert unsafe_html(page, scripts_allowed=True) == [HANDLER]
+def test_only_the_scripts_a_page_may_carry_pass():
+    def theme_script(attributes):
+        return attributes == {"src": "assets/umccr/umccr.js"}
+
+    page = '<script src="assets/umccr/umccr.js"></script><a href=x onclick=y()>x</a>'
+    assert unsafe_html(page, script_allowed=theme_script) == [HANDLER]
+    assert unsafe_html('<script src="x.js"></script>', script_allowed=theme_script) == [SCRIPT]
+    # In a comment, which a browser may end earlier than the scanner does.
+    assert unsafe_html("<!-- <script>alert(1)</script> -->", script_allowed=theme_script) == [SCRIPT]

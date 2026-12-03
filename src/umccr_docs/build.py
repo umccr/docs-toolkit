@@ -138,13 +138,18 @@ def _with_python_objects(value: Any) -> Any:
     return value
 
 
-# The theme's own files: every page links the first three, and the theme's script loads the Mermaid runtime on a page
-# with a diagram. `verify-site` refuses a site without one of them.
+# The theme's own files: every page links the first three and Material's scripts (theme/partials/javascripts/), and the
+# theme's script loads the Mermaid runtime on a page with a diagram. `verify-site` refuses a site without one of them.
 THEME_LOGO = "assets/umccr/logo.svg"
 THEME_STYLESHEET = "assets/umccr/umccr.css"
 THEME_SCRIPT = "assets/umccr/umccr.js"
+THEME_MATERIAL_SCRIPTS = (
+    "assets/umccr/material-scope.js",
+    "assets/umccr/material-palette.js",
+    "assets/umccr/material-tabs.js",
+)
 THEME_MERMAID = "assets/umccr/mermaid/mermaid.min.js"
-THEME_FILES = (THEME_LOGO, THEME_STYLESHEET, THEME_SCRIPT, THEME_MERMAID)
+THEME_FILES = (THEME_LOGO, THEME_STYLESHEET, THEME_SCRIPT, *THEME_MATERIAL_SCRIPTS, THEME_MERMAID)
 
 # Octicons, which Material bundles: outline icons that match the theme's own.
 THEME_ICONS = {

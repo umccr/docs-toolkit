@@ -54,7 +54,8 @@ every site.
   platform owns `theme`, `markdown_extensions`, `extra_javascript` and the rest. `site_url` must be
   `https://docs.umccr.org/<slug>/`, and plugins are limited to `search` and `tags`. Pages, front matter, configuration
   values and HTML, SVG or XML files may not hold `<script>`, event handlers, frames, `<base>` or `javascript:` URLs.
-  Pages are checked as rendered, and HTML inside code passes. Authors read the rules in docs-platform's
+  Pages are checked as rendered, and HTML inside code passes. Pages are `.md` files: MkDocs would also publish
+  `.markdown`, `.mdown`, `.mkdn` and `.mkd` files, which are refused. Authors read the rules in docs-platform's
   [Authoring](https://github.com/umccr/docs-platform/blob/main/docs/site/authoring.md) page, and
   [Checks and errors](checks.md) lists every message.
 - **Preprocessing.** The build copies the files under `docs_dir` that git would commit into `.umccr-docs/`, rewrites

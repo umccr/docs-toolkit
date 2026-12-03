@@ -8,6 +8,7 @@ alarm but a script should not be missed.
 """
 
 import re
+from collections.abc import Callable, Mapping
 from html.parser import HTMLParser
 
 NOT_UTF8 = "must be UTF-8 text without NUL characters: it is served, and checked, as UTF-8"
@@ -31,6 +32,9 @@ _SCRIPT_SCHEMES = ("javascript:", "vbscript:")
 _URL_NOISE = re.compile(r"[\x00-\x20]+")
 _ENTITY_DECLARATION = re.compile(r"<!ENTITY\b", re.IGNORECASE)
 
+# Says whether a `<script>` element, by its attributes (names lowercased, as the parser gives them), may stay.
+ScriptAllowed = Callable[[Mapping[str, str | None]], bool]
+
 
 def _local(name: str) -> str:
     """`xlink:href` -> `href`, `svg:script` -> `script`."""
@@ -43,14 +47,14 @@ class _Scanner(HTMLParser):
     CDATA_CONTENT_ELEMENTS = ("script",)
     RCDATA_CONTENT_ELEMENTS = ()
 
-    def __init__(self, *, scripts_allowed: bool) -> None:
+    def __init__(self, *, script_allowed: ScriptAllowed | None) -> None:
         super().__init__(convert_charrefs=True)
-        self.scripts_allowed = scripts_allowed
+        self.script_allowed = script_allowed
         self.found: list[str] = []
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         element = _local(tag)
-        if element == "script" and not self.scripts_allowed:
+        if element == "script" and not (self.script_allowed and self.script_allowed(dict(attrs))):
             self.found.append(SCRIPT)
         elif element in _EMBEDDING:
             self.found.append(EMBED)
@@ -73,19 +77,19 @@ class _Scanner(HTMLParser):
 
     def handle_comment(self, data: str) -> None:
         # A browser can end a comment earlier than this parser does, so what is inside counts as markup.
-        self.found.extend(_scan(data, scripts_allowed=self.scripts_allowed))
+        self.found.extend(_scan(data, script_allowed=self.script_allowed))
 
     def unknown_decl(self, data: str) -> None:
         # <![CDATA[ ... ]]>, which is markup in HTML and character data only in XML.
-        self.found.extend(_scan(data, scripts_allowed=self.scripts_allowed))
+        self.found.extend(_scan(data, script_allowed=self.script_allowed))
 
     def handle_pi(self, data: str) -> None:
         if data.lower().startswith("xml-stylesheet"):
             self.found.append(STYLESHEET)
 
 
-def _scan(text: str, *, scripts_allowed: bool) -> list[str]:
-    scanner = _Scanner(scripts_allowed=scripts_allowed)
+def _scan(text: str, *, script_allowed: ScriptAllowed | None) -> list[str]:
+    scanner = _Scanner(script_allowed=script_allowed)
     scanner.feed(text)
     scanner.close()
     if _ENTITY_DECLARATION.search(text):
@@ -108,9 +112,9 @@ def decode_document(data: bytes) -> str | None:
     return None if "\x00" in text else text
 
 
-def unsafe_html(text: str, *, scripts_allowed: bool = False) -> list[str]:
+def unsafe_html(text: str, *, script_allowed: ScriptAllowed | None = None) -> list[str]:
     """
-    What in `text` (HTML, SVG or XML) could run code, as descriptions in order of appearance, each once. With
-    `scripts_allowed`, `<script>` elements are not reported: the theme's own pages carry its scripts.
+    What in `text` (HTML, SVG or XML) could run code, as descriptions in order of appearance, each once. Every
+    `<script>` element is reported, except those `script_allowed` accepts: `verify-site` accepts the theme's own.
     """
-    return list(dict.fromkeys(_scan(text, scripts_allowed=scripts_allowed)))
+    return list(dict.fromkeys(_scan(text, script_allowed=script_allowed)))

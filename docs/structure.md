@@ -52,12 +52,14 @@ holds each release's notes under `## vX.Y.Z`.
 | `partials/content.html` | the page's title, the line under it with the `updated:` date and a GitHub link to the file, and the previous and next pages |
 | `partials/copyright.html` | the footer: the source repository, the commit and the build time |
 | `partials/logo.html`, `partials/path.html` | the UMCCR Docs logo, linking to `/platform/`, and the breadcrumbs |
+| `partials/javascripts/` | Material's three inline scripts, loaded from `assets/umccr/material-*.js` instead, so pages carry no inline script |
 | `assets/umccr/umccr.css` | the stylesheet, about 2,800 lines |
-| `assets/umccr/umccr.js` | the one script, about 1,840 lines of plain JavaScript |
+| `assets/umccr/umccr.js` | the theme's script, about 1,840 lines of plain JavaScript |
+| `assets/umccr/material-scope.js`, `material-palette.js`, `material-tabs.js` | Material 9.7.7's storage helpers, colour scheme and content tab scripts, as Material writes them inline |
 | `assets/umccr/mermaid/` | Mermaid `11.17.2`, byte for byte as npm ships it, with its MIT licence |
 | `assets/umccr/logo.svg` | the logo and favicon |
 
-`verify-site` refuses a site without the logo, the stylesheet, the script or Mermaid. The script has five parts:
+`verify-site` refuses a site without the logo, the stylesheet, the scripts or Mermaid. `umccr.js` has five parts:
 
 | Part | Does | Calls |
 | --- | --- | --- |
@@ -71,7 +73,9 @@ The panel builds answers into page elements itself, and never parses what OrcaSo
 
 docs-platform's Content Security Policy lets pages load scripts, styles, fonts and images only from docs.umccr.org, and
 connect only to it, OrcaSonar and Cognito. Hence the system fonts, the bundled Mermaid, and no images from other sites.
-The policy allows inline scripts, which Material needs, so it is the toolkit's checks that keep scripts out of pages.
+Pages carry no inline script (from `v0.3.3`), so the policy can refuse inline scripts, and a script that got past the
+checks would not run. `verify-site` refuses a page with any `<script>` other than the theme's files and Material's
+configuration data.
 
 ## From source to published site
 

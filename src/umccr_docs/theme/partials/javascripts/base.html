@@ -1,0 +1,7 @@
+{#-
+  Material writes its storage helpers into every page as an inline script. The theme loads them from a file instead
+  (assets/umccr/material-scope.js), as it does the palette and content scripts (palette.html, content.html beside this
+  one), so pages carry no inline script and docs-platform's CSP can refuse every inline script. The scope Material writes
+  into the script is the page's base URL; sites cannot set `extra.scope`.
+-#}
+<script src="{{ 'assets/umccr/material-scope.js' | url }}" data-md-scope="{{ base_url | e }}"></script>
