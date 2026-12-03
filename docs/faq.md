@@ -10,7 +10,7 @@ Install the release your site builds with, the latest unless its registry entry 
 beside your `mkdocs.yml`:
 
 ```sh
-git clone --branch v0.3.2 https://github.com/umccr/docs-toolkit.git   # the latest release on 2026-11-19
+git clone --branch v0.3.3 https://github.com/umccr/docs-toolkit.git   # the latest release on 2026-12-04
 python3.12 -m venv .venv && source .venv/bin/activate
 pip install --require-hashes --no-deps -r docs-toolkit/requirements/build.txt
 pip install --no-deps ./docs-toolkit

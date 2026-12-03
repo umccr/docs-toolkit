@@ -1,7 +1,7 @@
 # Tech stack and conventions
 
 What docs-toolkit is built with, how it is tested, and the conventions for changing it. Versions are those pinned on
-`main` for `v0.3.2`. What the toolkit is for is in [Product](product.md), and how it is laid out in
+`main` for `v0.3.3`. What the toolkit is for is in [Product](product.md), and how it is laid out in
 [Structure](structure.md).
 
 ## The stack

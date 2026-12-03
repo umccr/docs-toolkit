@@ -5,7 +5,7 @@
 vault, into a strict Material for MkDocs site with the UMCCR theme, and refuses anything that could run code on the
 origin all the sites share.
 
-> **Status:** 2026-11-19. The latest release is `v0.3.2`. The toolkit moved here from
+> **Status:** 2026-12-04. The latest release is `v0.3.3`. The toolkit moved here from
 > [umccr/docs-platform](https://github.com/umccr/docs-platform) on 2026-11-11, with its history and its tags from
 > `v0.2.0` ([ADR-0010](https://github.com/umccr/docs-platform/blob/main/docs/design/adr/0010-toolkit-repository.md)).
 > It is still specific to docs.umccr.org: its address, theme and publishing target are built in.
@@ -16,7 +16,7 @@ Releases are git tags, `vX.Y.Z`; nothing is published to PyPI. Install one as th
 the release's hash-pinned requirements and then the package:
 
 ```sh
-git clone --branch v0.3.2 https://github.com/umccr/docs-toolkit.git
+git clone --branch v0.3.3 https://github.com/umccr/docs-toolkit.git
 python3.12 -m venv .venv && source .venv/bin/activate
 pip install --require-hashes --no-deps -r docs-toolkit/requirements/build.txt
 pip install --no-deps ./docs-toolkit
