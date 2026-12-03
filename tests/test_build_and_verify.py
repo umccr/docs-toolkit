@@ -1,5 +1,5 @@
-import re
 import shutil
+from html.parser import HTMLParser
 from importlib import resources
 from pathlib import Path
 
@@ -24,13 +24,28 @@ def built(tmp_path):
     return run
 
 
+class _Scripts(HTMLParser):
+    """Every <script> start tag's attributes, with names in any case, as a browser reads them."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.found: list[dict[str, str | None]] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag == "script":
+            self.found.append(dict(attrs))
+
+
 def inline_scripts(site):
     """Every page's scripts that load no file and are not data, which docs-platform's CSP refuses to run."""
     found = []
     for page in sorted(site.rglob("*.html")):
-        for attributes in re.findall(r"<script\b([^>]*)>", page.read_text()):
-            if "src=" not in attributes and 'type="application/json"' not in attributes:
-                found.append(f"{page.relative_to(site)}: <script{attributes}>")
+        parser = _Scripts()
+        parser.feed(page.read_text())
+        parser.close()
+        for attributes in parser.found:
+            if "src" not in attributes and (attributes.get("type") or "").lower() != "application/json":
+                found.append(f"{page.relative_to(site)}: <script {attributes}>")
     return found
 
 
