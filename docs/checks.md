@@ -1,6 +1,6 @@
 # Checks and errors
 
-Every check `umccr-docs` runs, the message it prints when a check fails, and the fix, as of `v0.3.2`. Search for the
+Every check `umccr-docs` runs, the message it prints when a check fails, and the fix, as of `v0.3.3`. Search for the
 words in your message: placeholders such as `<page>` and `<slug>` stand for the values it names. Authors read the rules
 themselves in docs-platform's [Authoring](https://github.com/umccr/docs-platform/blob/main/docs/site/authoring.md)
 page.

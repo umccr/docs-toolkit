@@ -8,7 +8,7 @@ Releases up to `v0.3.1` were tagged in [umccr/docs-platform](https://github.com/
 are in its [changelog](https://github.com/umccr/docs-platform/blob/main/docs/site/changelog.md). This repository has
 the same history, and the tags from `v0.2.0` on the same files.
 
-## Unreleased
+## v0.3.3
 
 A security fix, and a patch release: no site needs a change. None of the sites used what is now refused.
 

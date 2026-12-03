@@ -153,7 +153,8 @@ flowchart TD
 | `v0.1.0` to `v0.1.2` | 2026-10-21 to 2026-10-27 | in docs-platform only; no site uses them |
 | `v0.2.0`, `v0.2.1` | 2026-10-28 | carried over from docs-platform; `v0.2.1`'s package still reads `0.2.0` |
 | `v0.3.0`, `v0.3.1` | 2026-11-04 | carried over from docs-platform |
-| `v0.3.2` | 2026-11-18 | the first from here, and on 2026-11-19 the only GitHub release: immutable, and the latest |
+| `v0.3.2` | 2026-11-18 | the first from here, and the first with a GitHub release: immutable |
+| `v0.3.3` | 2026-12-04 | a security fix: immutable, and the latest |
 
 Each carried-over tag holds exactly what `toolkit/` held at that tag in docs-platform, so sites can roll back to it.
 The tags so far are annotated; none is signed.
@@ -181,7 +182,7 @@ of the run, and any retry, installs that tag; the site pipeline refuses a `TOOLK
 | Protection | On 2026-11-19 |
 | --- | --- |
 | A `v*` tag ruleset: only the platform owners create tags, and nobody updates or deletes them | not created yet |
-| Release immutability: each release locks its tag to its commit | on: `v0.3.2` is immutable |
+| Release immutability: each release locks its tag to its commit | on: every release from `v0.3.2` is immutable |
 | The release workflow's version and changelog checks | in place |
 | Review on `main`: one approval and the `ci` checks | a pull request is required; approval and checks are not yet |
 
@@ -219,7 +220,7 @@ publishes something wrong:
 gh release edit v0.3.2 --repo umccr/docs-toolkit --latest   # for example, back from v0.4.0 to v0.3.2
 ```
 
-Only `v0.3.2` has a GitHub release on 2026-11-19, so an earlier tag needs its release made first:
+Only `v0.3.2` and later have GitHub releases, so an earlier tag needs its release made first:
 
 ```sh
 gh release create v0.3.1 --repo umccr/docs-toolkit --verify-tag --title v0.3.1 --latest \

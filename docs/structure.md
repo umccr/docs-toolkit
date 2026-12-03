@@ -181,7 +181,7 @@ both this policy and the role allow:
 | --- | --- |
 | `.github/workflows/ci.yml` | four jobs on every pull request and push to `main` ([Tests and CI](tech.md#tests-and-ci)) |
 | `.github/workflows/release.yml` | the GitHub release for each `v*` tag ([The tag system](runbook.md#the-tag-system)) |
-| Tags and releases | tags `v0.2.0` to `v0.3.2`; only `v0.3.2` has a GitHub release on 2026-11-19 |
+| Tags and releases | tags `v0.2.0` to `v0.3.3`; only `v0.3.2` and `v0.3.3` have GitHub releases |
 | `https://github.com/umccr/docs-toolkit/releases/latest` | redirects to the latest release, which docs-platform reads to resolve `latest` |
 | Rulesets | `protect-main` on `main`; none on tags yet ([Repository settings](runbook.md#repository-settings)) |
 

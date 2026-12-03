@@ -19,8 +19,8 @@ every site.
 | Fact | Value |
 | --- | --- |
 | Repository | [umccr/docs-toolkit](https://github.com/umccr/docs-toolkit), public, MIT licence |
-| Package and command | `umccr-docs`, module `umccr_docs`, version `0.3.2` |
-| Latest release | `v0.3.2`, made on 2026-11-18 |
+| Package and command | `umccr-docs`, module `umccr_docs`, version `0.3.3` |
+| Latest release | `v0.3.3`, made on 2026-12-04 |
 | Distribution | git tags with immutable GitHub releases; not on PyPI |
 | Runtime | Python 3.11 or later; the pins are resolved for 3.12 |
 | Engine | Material for MkDocs `9.7.7` on MkDocs `1.6.1` |
@@ -124,6 +124,7 @@ change in docs-platform
 | 2026-11-04 | `v0.3.0`, a GitHub link under each title and Mermaid diagrams; `v0.3.1`, a link-rewriting fix |
 | 2026-11-11 | moved to umccr/docs-toolkit with its history and its tags from `v0.2.0` ([ADR-0010](https://github.com/umccr/docs-platform/blob/main/docs/design/adr/0010-toolkit-repository.md)) |
 | 2026-11-18 | `v0.3.2`, the first release from here; sites follow the latest release |
+| 2026-12-04 | `v0.3.3`, a security fix: pages only from `.md` files, and no inline script on any page |
 
 Release notes from `v0.3.2` are in [CHANGELOG.md](https://github.com/umccr/docs-toolkit/blob/main/CHANGELOG.md), and
 earlier ones in docs-platform's [changelog](https://github.com/umccr/docs-platform/blob/main/docs/site/changelog.md).
