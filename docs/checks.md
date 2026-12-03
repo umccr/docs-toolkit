@@ -52,11 +52,12 @@ In the site pipeline, any of these stops the site release at Build or publish, a
 | `use_directory_urls must stay true: the edge serves <page>/index.html` | remove the setting |
 | `plugin '<name>' is not supported; allowed: search, tags` | remove the plugin |
 | `extra_css entry '<value>' must be a stylesheet inside docs_dir` | copy the stylesheet into `docs_dir` and name its path |
-| `'extra.<key>' is set by the platform and may not appear in mkdocs.yml` | remove `extra.polyfills`, `extra.analytics` or `extra.consent`, which add scripts |
+| `'extra.<key>' is set by the platform and may not appear in mkdocs.yml` | remove `extra.polyfills`, `extra.analytics`, `extra.consent` or `extra.scope`, which add scripts or are written into one |
 | `mkdocs.yml: <where>: <description> is not allowed` | a configuration value or `nav` title, at `<where>` such as `nav[0].Home`, holds markup that could run |
 | `docs_dir <path> is outside the repository`, `docs_dir <path> does not exist` | point `docs_dir` at a folder inside the repository |
 | `<file> is a symlink leading outside the repository` | copy the file in instead |
 | `<docs>/<file>: assets/javascripts/ and assets/umccr/ hold the platform theme's scripts` | move the file to another folder |
+| `<docs>/<file>: rename it to .md: only .md pages are checked, but .<suffix> files are published too` | rename the `.markdown`, `.mdown`, `.mkdn` or `.mkd` file to `.md`: MkDocs publishes them as pages, and only `.md` pages are checked |
 | `<docs>/<file>: must be UTF-8 text without NUL characters: it is served, and checked, as UTF-8` | save the HTML, SVG or XML file as UTF-8 |
 | `<docs>/<file>: <description> is not allowed` | an HTML, SVG or XML file holds code that could run; readers can open it directly |
 | `<docs>/<page>.md:<line>: <description> is not allowed` | markup at that line, outside code |
@@ -145,8 +146,8 @@ Listed under `<dir> is not safe to publish:`; a clean site prints `<dir> passed 
 | `<file>: hidden files are not published`, `<file>: symlinks are not published` | remove the dotfile or symlink |
 | `<file>: this kind of file must not be published` | remove the source map, key or certificate, Terraform state, database, or file named like a credential |
 | `<file>: <n> MB is over the 25 MB limit`, `the site is <n> MB, over the 500 MB limit` | remove or shrink large files |
-| `<file>: looks like it contains <what>` | remove the text that looks like an AWS key, a GitHub or Slack token or a private key, and rotate it if it is real |
-| `<file>: <description> is not allowed` | see [What could run code](#what-could-run-code); HTML pages may carry the theme's scripts only |
+| `<file>: looks like it contains <what>` | remove the text that looks like an AWS key, a GitHub or Slack token or a private key, and rotate it if it is real. the example keys in AWS's documentation, ending in `EXAMPLE`, pass |
+| `<file>: <description> is not allowed` | see [What could run code](#what-could-run-code). An HTML page's `<script>` may only load one of the theme's files, as the toolkit holds it, or hold Material's configuration data: the theme writes no inline script |
 
 ## Export and publishing
 

@@ -176,7 +176,7 @@ def test_files_cannot_replace_the_theme_scripts(make_project, relative):
     assert problems == [f"{relative}: assets/javascripts/ and assets/umccr/ hold the platform theme's scripts"]
 
 
-@pytest.mark.parametrize("key", ["polyfills", "analytics", "consent"])
+@pytest.mark.parametrize("key", ["polyfills", "analytics", "consent", "scope"])
 def test_extra_keys_that_add_scripts_are_rejected(make_project, key):
     problems = problems_for(make_project, VALID_CONFIG + f"extra:\n  {key}: [x.js]\n")
     assert problems == [f"'extra.{key}' is set by the platform and may not appear in mkdocs.yml"]
@@ -236,3 +236,20 @@ def test_documents_must_be_utf8(make_project):
 def test_files_served_as_documents_are_checked_whatever_their_extension(make_project, relative):
     problems = problems_for(make_project, VALID_CONFIG, {relative: "<p>x</p><script>alert(1)</script>\n"})
     assert problems == [f"{relative}: a <script> element is not allowed"]
+
+
+RENAME = "rename it to .md: only .md pages are checked, but .{suffix} files are published too"
+
+
+@pytest.mark.parametrize("name", ["notes.markdown", "notes.mdown", "notes.mkdn", "notes.mkd", "Notes.MARKDOWN"])
+def test_pages_must_end_in_md(make_project, name):
+    # MkDocs publishes these as pages too, but only .md pages are checked: a script in one would be published.
+    problems = problems_for(make_project, VALID_CONFIG, {f"docs/{name}": "# Notes\n\n<script>alert(1)</script>\n"})
+    suffix = name.rpartition(".")[2]
+    assert problems == [f"docs/{name}: {RENAME.format(suffix=suffix)}"]
+
+
+def test_vault_notes_must_end_in_md(make_project):
+    root = make_project({"mkdocs.yml": OBSIDIAN_CONFIG, "vault/Home.md": "# Home\n", "vault/Notes.mkd": "Notes\n"})
+    problems = check_project(load_project(root / "mkdocs.yml"), "test-vault")
+    assert problems == [f"vault/Notes.mkd: {RENAME.format(suffix='mkd')}"]

@@ -56,8 +56,13 @@ ALLOWED_KEYS = frozenset(
 # Plugins a project may enable, beyond the platform's own. Both engines support them natively.
 ALLOWED_PLUGINS = frozenset({"search", "tags"})
 
-# `extra` keys the theme turns into scripts: polyfill script tags, an analytics snippet and the cookie consent script.
-PLATFORM_EXTRA_KEYS = frozenset({"polyfills", "analytics", "consent"})
+# `extra` keys the theme turns into scripts: polyfill script tags, an analytics snippet, the cookie consent script, and
+# the scope Material writes into a script as it is.
+PLATFORM_EXTRA_KEYS = frozenset({"polyfills", "analytics", "consent", "scope"})
+
+# MkDocs publishes files with these extensions as pages too (`mkdocs.utils.markdown_extensions`), but the toolkit
+# checks, exports and links only `.md` pages, so a page with one would be published unchecked.
+OTHER_MARKDOWN_SUFFIXES = (".markdown", ".mdown", ".mkdn", ".mkd")
 
 # Where the theme's scripts are served from. A file here in docs_dir would replace the platform's.
 PLATFORM_ASSET_DIRS = ("assets/javascripts/", "assets/umccr/")
@@ -152,6 +157,11 @@ def check_project(project: Project, slug: str) -> list[str]:
 
     for relative in files:
         shown = _display(docs_dir, relative)
+        if relative.suffix.lower() in OTHER_MARKDOWN_SUFFIXES:
+            suffix = relative.suffix
+            problems.append(
+                f"{shown}: rename it to .md: only .md pages are checked, but {suffix} files are published too"
+            )
         if relative.as_posix().startswith(PLATFORM_ASSET_DIRS):
             problems.append(f"{shown}: {' and '.join(PLATFORM_ASSET_DIRS)} hold the platform theme's scripts")
         if is_document(content_type_for(relative.as_posix())):
