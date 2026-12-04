@@ -1,0 +1,12 @@
+---
+// The logo and "UMCCR Docs", linking to every site's catalogue, then the site's own name.
+import site from 'virtual:umccr/site';
+
+import logo from '../assets/logo.svg';
+---
+
+<a class="umccr-logo" href="/platform/" title="All UMCCR documentation">
+  <img src={logo.src} alt="" width="30" height="30" />
+  <span class="umccr-brand">UMCCR Docs</span>
+</a>
+<span class="umccr-header__site">{site.title}</span>

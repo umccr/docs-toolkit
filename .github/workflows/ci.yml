@@ -13,29 +13,8 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  python:
-    name: Tests and lint
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
-        with:
-          python-version: '3.12'
-      # The package from its wheel, not editable, as the site pipeline installs it: a file the wheel leaves out fails
-      # here rather than on a site.
-      - name: Install
-        run: |
-          python -m pip install --require-hashes --no-deps -r requirements/build.txt
-          python -m pip install --require-hashes -r requirements/dev.txt
-          python -m pip install --no-deps .
-      - run: ruff check .
-      - run: ruff format --check .
-      - run: pytest
-
-  theme:
-    name: Theme script tests
+  typescript:
+    name: Types, tests and sites
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -44,29 +23,26 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version-file: .nvmrc
-      - run: node --test tests/js/*.test.mjs
-
-  sites:
-    name: Strict builds of the examples
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
-        with:
-          python-version: '3.12'
+      # pnpm at the version package.json names, through the corepack Node.js ships, and the lockfile as it is.
       - name: Install
         run: |
-          python -m pip install --require-hashes --no-deps -r requirements/build.txt
-          python -m pip install --no-deps .
-      - name: Build and check
+          corepack enable
+          pnpm install --frozen-lockfile
+      - run: pnpm audit
+      - run: pnpm typecheck
+      - run: pnpm test
+      # With the toolkit as it is in this commit: the basic example, the showcase, the example vault, and these pages
+      # (docs-site.yml at the root), each checked, built, verified and exported as the site pipeline does. Never a live
+      # site: their content may be private, and this repository's logs are public.
+      - name: Check, build, verify and export the sites
         run: |
-          for config in examples/basic-site/mkdocs.yml examples/obsidian-vault/mkdocs.yml; do
-            site="$RUNNER_TEMP/$(basename "$(dirname "$config")")"
-            umccr-docs check --config "$config"
-            umccr-docs build --config "$config" --site-dir "$site"
-            umccr-docs verify-site "$site"
+          for config in examples/basic-site/docs-site.yml examples/showcase/docs-site.yml \
+            examples/obsidian-vault/docs-site.yml docs-site.yml; do
+            out="$RUNNER_TEMP/$(dirname "$config")"
+            pnpm umccr-docs check --config "$config"
+            pnpm umccr-docs build --config "$config" --site-dir "$out-site"
+            pnpm umccr-docs verify-site "$out-site"
+            pnpm umccr-docs export-kb --config "$config" --out "$out-kb"
           done
 
   repository:
@@ -76,13 +52,12 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      # pre-commit is a Python tool; nothing else here is.
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
           python-version: '3.12'
       - run: python -m pip install pre-commit==4.7.0
       # Every hook in .pre-commit-config.yaml, as `make check` runs them: detect-secrets, actionlint, zizmor and the
-      # file checks. ruff runs from the virtualenv, so it runs in "Tests and lint" instead.
+      # file checks.
       - name: pre-commit
         run: pre-commit run --all-files --show-diff-on-failure
-        env:
-          SKIP: ruff,ruff-format

@@ -1,0 +1,30 @@
+---
+// Above the page: the breadcrumbs, from every UMCCR site to the sections the page is in, each linking to its first
+// page (theme/partials/path.html in v0.3). Not on a site's home page, nor on a page with `hide: [path]`. The title and
+// the line under it are part of the page's content (src/markdown/rehype-page-header.ts).
+import site from 'virtual:umccr/site';
+
+import { firstLink, hidden, isHome, trail } from '../lib/navigation.ts';
+
+const route = Astro.locals.starlightRoute;
+const { sidebar } = route;
+const shown = !isHome(route) && !hidden(route).includes('path');
+const crumbs = [
+  { label: 'All documentation', href: '/platform/' },
+  // On the platform's own site, its home is the catalogue already.
+  ...(site.slug === 'platform' ? [] : [{ label: site.title, href: import.meta.env.BASE_URL }]),
+  ...trail(sidebar).map((group) => ({ label: group.label, href: firstLink(group) })),
+];
+---
+
+{
+  shown && (
+    <nav class="umccr-path" aria-label="Breadcrumbs">
+      <ol class="umccr-path__list">
+        {crumbs.map((crumb) => (
+          <li class="umccr-path__item">{crumb.href ? <a href={crumb.href}>{crumb.label}</a> : <span>{crumb.label}</span>}</li>
+        ))}
+      </ol>
+    </nav>
+  )
+}

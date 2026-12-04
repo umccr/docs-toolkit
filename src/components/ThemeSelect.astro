@@ -1,0 +1,31 @@
+---
+// The colour scheme toggle in the header: a sun in the light scheme and a moon in the dark one, as today's theme
+// has it. The reader's choice is kept in this browser for every site (src/scripts/theme.js reads it).
+import Icon from './Icon.astro';
+---
+
+<button type="button" class="umccr-header__button umccr-theme-toggle" data-umccr-theme-toggle title="Switch to dark mode" aria-label="Switch to dark mode">
+  <Icon name="sun" class="umccr-theme-toggle__light" />
+  <Icon name="moon" class="umccr-theme-toggle__dark" />
+</button>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('[data-umccr-theme-toggle]');
+  const label = () => {
+    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    const text = `Switch to ${next} mode`;
+    toggle?.setAttribute('title', text);
+    toggle?.setAttribute('aria-label', text);
+  };
+  label();
+  toggle?.addEventListener('click', () => {
+    const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = theme;
+    try {
+      localStorage.setItem('umccr-docs-theme', theme);
+    } catch {
+      // The choice lasts this page only.
+    }
+    label();
+  });
+</script>

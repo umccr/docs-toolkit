@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 120" width="640" height="120" font-family="system-ui, sans-serif" font-size="14">
+  <rect x="10" y="35" width="150" height="50" rx="8" fill="#eff6ff" stroke="#2563eb"/>
+  <text x="85" y="65" text-anchor="middle" fill="#1d4ed8">Push</text>
+  <rect x="245" y="35" width="150" height="50" rx="8" fill="#ecfdf5" stroke="#059669"/>
+  <text x="320" y="65" text-anchor="middle" fill="#047857">Build</text>
+  <rect x="480" y="35" width="150" height="50" rx="8" fill="#f5f3ff" stroke="#7c3aed"/>
+  <text x="555" y="65" text-anchor="middle" fill="#6d28d9">Publish</text>
+  <path d="M160 60h80M395 60h80" stroke="#64748b" stroke-width="2" fill="none"/>
+  <path d="M232 54l10 6-10 6zM467 54l10 6-10 6z" fill="#64748b"/>
+</svg>

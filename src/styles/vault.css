@@ -1,0 +1,173 @@
+/*
+ * A vault's notes, as today's theme draws them (umccr.css's "Vault pages"): the properties card
+ * (scripts/obsidian/properties.ts), Tasks lists (scripts/obsidian/tasks.ts), and the note under a Bases table or a
+ * Tasks list.
+ */
+
+.umccr-typeset .umccr-properties {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem 1.6rem;
+  margin: 0 0 1.6rem;
+  padding: 0.9rem 1.1rem;
+  border: 1px solid var(--umccr-border);
+  border-radius: 0.5rem;
+  font-size: 0.65rem;
+}
+
+.umccr-typeset .umccr-properties > div {
+  display: grid;
+  grid-template-columns: 5rem minmax(0, 1fr);
+  gap: 0.6rem;
+  align-items: baseline;
+}
+
+.umccr-typeset .umccr-properties dt {
+  color: var(--umccr-fg-muted);
+  font-weight: 400;
+}
+
+.umccr-typeset .umccr-properties dd {
+  margin: 0;
+  color: var(--umccr-fg);
+}
+
+.umccr-typeset .umccr-properties [data-property='updated'] {
+  grid-column: 1 / -1;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--umccr-border);
+}
+
+/* Linked values, such as domains, as chips. */
+.umccr-typeset .umccr-properties dd a {
+  text-decoration: none;
+  display: inline-block;
+  margin: 0.05rem 0;
+  padding: 0 0.35rem;
+  border: 1px solid var(--umccr-accent-border);
+  border-radius: 0.25rem;
+  background-color: var(--umccr-accent-bg);
+  color: var(--umccr-accent-strong);
+  font-family: var(--umccr-font-mono);
+  font-size: 0.58rem;
+  line-height: 1.6;
+}
+
+/* Status and health as a pill, coloured by value. */
+.umccr-typeset .umccr-properties :is([data-property='status'], [data-property='health']) dd {
+  --umccr-pill: var(--umccr-slate);
+  --umccr-pill-bg: var(--umccr-slate-bg);
+  --umccr-pill-border: var(--umccr-slate-border);
+  --umccr-pill-text: var(--umccr-slate-text);
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 0.3rem;
+  padding: 0 0.45rem;
+  border: 1px solid var(--umccr-pill-border);
+  border-radius: 1rem;
+  background-color: var(--umccr-pill-bg);
+  color: var(--umccr-pill-text);
+  font-size: 0.6rem;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+.umccr-typeset .umccr-properties :is([data-property='status'], [data-property='health']) dd::before {
+  width: 0.3rem;
+  height: 0.3rem;
+  border-radius: 50%;
+  background-color: var(--umccr-pill);
+  content: '';
+}
+
+.umccr-typeset
+  .umccr-properties
+  :is(
+    [data-value='active'],
+    [data-value='on-track'],
+    [data-value='accepted'],
+    [data-value='decided'],
+    [data-value='merged'],
+    [data-value='done']
+  )
+  dd {
+  --umccr-pill: var(--umccr-green);
+  --umccr-pill-bg: var(--umccr-green-bg);
+  --umccr-pill-border: var(--umccr-green-border);
+  --umccr-pill-text: var(--umccr-green-text);
+}
+
+.umccr-typeset
+  .umccr-properties
+  :is([data-value='planned'], [data-value='proposed'], [data-value='tracking'], [data-value='in-progress'])
+  dd {
+  --umccr-pill: var(--umccr-blue);
+  --umccr-pill-bg: var(--umccr-blue-bg);
+  --umccr-pill-border: var(--umccr-blue-border);
+  --umccr-pill-text: var(--umccr-blue-text);
+}
+
+.umccr-typeset
+  .umccr-properties
+  :is([data-value='held'], [data-value='on-hold'], [data-value='needs-review'], [data-value='at-risk'])
+  dd {
+  --umccr-pill: var(--umccr-amber);
+  --umccr-pill-bg: var(--umccr-amber-bg);
+  --umccr-pill-border: var(--umccr-amber-border);
+  --umccr-pill-text: var(--umccr-amber-text);
+}
+
+.umccr-typeset .umccr-properties :is([data-value='blocked'], [data-value='cancelled']) dd {
+  --umccr-pill: var(--umccr-red);
+  --umccr-pill-bg: var(--umccr-red-bg);
+  --umccr-pill-border: var(--umccr-red-border);
+  --umccr-pill-text: var(--umccr-red-text);
+}
+
+@media screen and (max-width: 44.984375em) {
+  .umccr-typeset .umccr-properties {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* A Tasks list's group labels, sized as the h4 and h5 they stand for, which stay out of "On this page". */
+.umccr-typeset .umccr-tasks-group {
+  margin: 1.6em 0 0.5em;
+  color: var(--umccr-fg);
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.umccr-typeset .umccr-tasks-group:not([aria-level='4']) {
+  margin-top: 0.9em;
+  font-size: 0.65rem;
+}
+
+.umccr-typeset .umccr-tasks-group + ul {
+  margin-top: 0.5em;
+}
+
+/* A task's dates and other fields, and the link to the note it is in: there, but quieter than the task. */
+.umccr-typeset .umccr-task-field {
+  color: var(--umccr-fg-muted);
+  font-size: 0.9em;
+  white-space: nowrap;
+}
+
+.umccr-typeset .umccr-task-link,
+.umccr-typeset .umccr-task-link a {
+  color: var(--umccr-fg-muted);
+  text-decoration: none;
+}
+
+.umccr-typeset .umccr-task-link {
+  font-size: 0.9em;
+}
+
+.umccr-base-note {
+  margin-top: -0.6em;
+  color: var(--umccr-fg-muted);
+  font-size: 0.6rem;
+  font-style: italic;
+}

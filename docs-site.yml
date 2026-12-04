@@ -1,0 +1,16 @@
+# docs-toolkit's own pages, docs/, as a docs.umccr.org site: what the toolkit is, how it is laid out, what it is built
+# with, how to release it, and what each check means. Check it with `pnpm umccr-docs check` at the repository root.
+slug: docs-toolkit
+title: docs-toolkit
+description: umccr-docs, the toolkit that checks, builds, exports and publishes every docs.umccr.org site, and their theme.
+repository: https://github.com/umccr/docs-toolkit
+docs: docs
+home: product.md
+nav:
+  - Product: index.md
+  - Starlight: astro-starlight.md
+  - Structure: structure.md
+  - Tech stack: tech.md
+  - Runbook: runbook.md
+  - Checks and errors: checks.md
+  - Questions: faq.md

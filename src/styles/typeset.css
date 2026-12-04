@@ -1,0 +1,558 @@
+/*
+ * A page's content, as today's theme sets it (umccr.css's "Page text", "Callouts", "Tables" and "Task lists", on
+ * Material's .md-typeset): headings, the lead paragraph under the title, lists, tables, callouts and diagrams.
+ */
+
+.umccr-typeset {
+  padding-top: 1.2rem;
+  color: var(--umccr-fg-body);
+  font-size: 0.75rem;
+  line-height: 1.7;
+  overflow-wrap: break-word;
+}
+
+.umccr-typeset :is(p, ul, ol, dl, blockquote, figure) {
+  margin: 1em 0;
+}
+
+.umccr-typeset :is(h1, h2, h3, h4, h5, h6) {
+  color: var(--umccr-fg);
+}
+
+.umccr-typeset h1 {
+  margin: 0 0 0.6rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+/* The lead: a page's first paragraph, under its title and the line with its date and GitHub link. Where the page's
+   sections start straight after it, or after that line, a rule closes the page's header. */
+.umccr-typeset > h1 + p:not(.umccr-page-meta),
+.umccr-typeset > h1 + .umccr-page-meta + p {
+  color: var(--umccr-fg-body);
+  font-size: 0.85rem;
+  line-height: 1.65;
+}
+
+.umccr-typeset > h1 + p:not(.umccr-page-meta):has(+ h2),
+.umccr-typeset > h1 + .umccr-page-meta + p:has(+ h2),
+.umccr-typeset > h1 + .umccr-page-meta:has(+ h2) {
+  margin-bottom: 1.8rem;
+  padding-bottom: 1.4rem;
+  border-bottom: 1px solid var(--umccr-border);
+}
+
+.umccr-typeset h2 {
+  margin: 2em 0 0.7em;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.35;
+}
+
+.umccr-typeset h3 {
+  margin: 1.8em 0 0.6em;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.5;
+}
+
+/* A section's first subsection sits closer to it, as in Material. */
+.umccr-typeset h2 + h3 {
+  margin-top: 0.8em;
+}
+
+.umccr-typeset h4 {
+  margin: 1em 0;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.umccr-typeset :is(h5, h6) {
+  margin: 1.25em 0;
+  color: var(--umccr-fg-muted);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.umccr-typeset h5 {
+  text-transform: uppercase;
+}
+
+/* A heading's permanent link, shown when it is pointed at (src/markdown/rehype-heading-links.ts). */
+.umccr-headerlink {
+  display: inline-block;
+  margin-left: 0.5rem;
+  color: var(--umccr-fg-subtle);
+  opacity: 0;
+  transition: opacity 0.125ms;
+}
+
+:is(h1, h2, h3, h4, h5, h6):hover > .umccr-headerlink,
+.umccr-headerlink:focus {
+  opacity: 1;
+}
+
+.umccr-headerlink::before {
+  content: '¶';
+}
+
+.umccr-headerlink:hover {
+  color: var(--umccr-accent);
+}
+
+/* The date and the GitHub link under the title (src/markdown/rehype-page-header.ts). */
+.umccr-typeset .umccr-page-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.5rem;
+  margin: -0.2rem 0 1rem;
+  color: var(--umccr-fg-muted);
+  font-size: 0.6rem;
+}
+
+.umccr-page-meta > * + *::before {
+  margin-right: 0.5rem;
+  content: '·';
+}
+
+.umccr-typeset .umccr-page-meta a {
+  color: inherit;
+}
+
+.umccr-typeset .umccr-page-meta a:hover {
+  color: var(--umccr-fg);
+}
+
+.umccr-page-meta__source {
+  display: inline-flex;
+  align-items: center;
+}
+
+.umccr-page-meta__icon {
+  width: 0.8rem;
+  height: 0.8rem;
+  fill: currentcolor;
+}
+
+.umccr-typeset a {
+  color: var(--umccr-accent);
+  word-break: break-word;
+}
+
+.umccr-typeset a:hover {
+  color: var(--umccr-accent-strong);
+}
+
+.umccr-typeset hr {
+  display: flow-root;
+  height: 0;
+  margin: 1.5em 0;
+  border: 0;
+  border-bottom: 1px solid var(--umccr-border);
+}
+
+.umccr-typeset :not(pre) > code {
+  padding: 0.1em 0.35em;
+  border-radius: 0.25rem;
+  background-color: var(--umccr-inline-code-bg);
+  box-shadow: inset 0 0 0 1px var(--umccr-border);
+  color: var(--umccr-inline-code-fg);
+  font-size: 0.85em;
+  word-break: break-word;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.umccr-typeset a code {
+  color: inherit;
+}
+
+.umccr-typeset kbd {
+  display: inline-block;
+  padding: 0 0.6666666667em;
+  border-radius: 0.1rem;
+  background-color: var(--umccr-bg);
+  box-shadow:
+    0 0.1rem 0 0.05rem var(--umccr-border-strong),
+    0 0.1rem 0 var(--umccr-border-strong),
+    0 -0.1rem 0.2rem var(--umccr-bg-muted) inset;
+  color: var(--umccr-fg);
+  font-size: 0.75em;
+  vertical-align: text-top;
+  word-break: break-word;
+}
+
+.umccr-typeset mark {
+  padding: 0 0.15em;
+  border-radius: 0.15rem;
+  background-color: var(--umccr-mark);
+  color: inherit;
+  word-break: break-word;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.umccr-typeset blockquote {
+  padding-left: 0.6rem;
+  border-left: 0.2rem solid var(--umccr-fg-subtle);
+  color: var(--umccr-fg-muted);
+}
+
+.umccr-typeset img,
+.umccr-typeset svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.umccr-typeset :is(ul, ol) {
+  margin-left: 0.625em;
+  padding: 0;
+}
+
+.umccr-typeset ul {
+  list-style-type: disc;
+}
+
+.umccr-typeset ol {
+  list-style-type: decimal;
+}
+
+.umccr-typeset ol ol {
+  list-style-type: lower-alpha;
+}
+
+.umccr-typeset ol ol ol {
+  list-style-type: lower-roman;
+}
+
+.umccr-typeset li {
+  margin-bottom: 0.5em;
+  margin-left: 1.25em;
+}
+
+.umccr-typeset li:last-child {
+  margin-bottom: 0;
+}
+
+.umccr-typeset li :is(p, blockquote) {
+  margin: 0.5em 0;
+}
+
+.umccr-typeset li :is(ul, ol) {
+  margin: 0.5em 0 0.5em 0.625em;
+}
+
+.umccr-typeset dd {
+  margin: 1em 0 1.5em 1.875em;
+}
+
+.umccr-typeset sup {
+  line-height: 0;
+}
+
+/* Task lists: square boxes, done items struck through. */
+.umccr-typeset .contains-task-list {
+  list-style: none;
+}
+
+.umccr-typeset .task-list-item {
+  position: relative;
+}
+
+.umccr-typeset .task-list-item > input[type='checkbox'] {
+  position: absolute;
+  top: 0.3em;
+  left: -1.4em;
+  width: 0.8rem;
+  height: 0.8rem;
+  margin: 0;
+  border: 1.5px solid var(--umccr-border-strong);
+  border-radius: 0.2rem;
+  background-color: var(--umccr-bg);
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.umccr-typeset .task-list-item > input[type='checkbox']:checked {
+  border-color: var(--umccr-accent);
+  background: var(--umccr-accent)
+    url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path fill="white" d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.75.75 0 0 1 1.06-1.06L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"/></svg>')
+    center / 85% no-repeat;
+}
+
+.umccr-typeset .task-list-item:has(> input[type='checkbox']:checked) {
+  color: var(--umccr-fg-subtle);
+  text-decoration: line-through;
+}
+
+/* Footnotes, under a rule at the end of the page. */
+.umccr-typeset .footnotes {
+  margin-top: 1.5em;
+  border-top: 1px solid var(--umccr-border);
+  color: var(--umccr-fg-muted);
+  font-size: 0.64rem;
+}
+
+.umccr-typeset .footnotes ol {
+  margin: 1em 0;
+}
+
+.umccr-typeset .footnotes li {
+  margin-left: 1.25em;
+}
+
+.umccr-typeset .data-footnote-backref {
+  font-variant-emoji: text;
+}
+
+/* ---------------------------------------------------------------------------------------------------------------- *
+ * Tables, in a box that scrolls sideways when they are wider than the page (src/markdown/rehype-tables.ts). */
+
+.umccr-table {
+  margin: 1.4em 0;
+  overflow-x: auto;
+}
+
+.umccr-table table {
+  width: 100%;
+  border: 1px solid var(--umccr-border);
+  border-radius: 0.5rem;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.65rem;
+  line-height: 1.7;
+}
+
+.umccr-table th {
+  padding: 0.6rem 0.9rem;
+  background-color: var(--umccr-bg-subtle);
+  color: var(--umccr-fg-body);
+  font-size: 0.55rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-align: left;
+  text-transform: uppercase;
+  vertical-align: top;
+}
+
+.umccr-table thead tr:first-child th:first-child {
+  border-top-left-radius: calc(0.5rem - 1px);
+}
+
+.umccr-table thead tr:first-child th:last-child {
+  border-top-right-radius: calc(0.5rem - 1px);
+}
+
+.umccr-table :is(th, td)[align='center'] {
+  text-align: center;
+}
+
+.umccr-table :is(th, td)[align='right'] {
+  text-align: right;
+}
+
+.umccr-table td {
+  padding: 0.65rem 0.9rem;
+  border-top: 1px solid var(--umccr-border);
+  color: var(--umccr-fg-body);
+  vertical-align: top;
+}
+
+.umccr-table tbody tr:hover {
+  background-color: var(--umccr-bg-subtle);
+}
+
+.umccr-typeset .umccr-table :not(pre) > code {
+  padding: 0;
+  background-color: transparent;
+  box-shadow: none;
+  color: var(--umccr-fg-body);
+}
+
+.umccr-table a code {
+  color: inherit;
+}
+
+/* ---------------------------------------------------------------------------------------------------------------- *
+ * Callouts (src/markdown/remark-callouts.ts). An aside reads "Note: …" after its icon; a collapsible one is a bar
+ * with a rule on its left. */
+
+.umccr-callout,
+.umccr-typeset details {
+  --umccr-callout: var(--umccr-blue);
+  --umccr-callout-bg: var(--umccr-blue-bg);
+  --umccr-callout-border: var(--umccr-blue-border);
+  --umccr-callout-text: var(--umccr-blue-text);
+  display: flow-root;
+  position: relative;
+  margin: 1.4em 0;
+  padding: 0.75rem 1rem 0.75rem 2.5rem;
+  border: 1px solid var(--umccr-callout-border);
+  border-radius: 0.5rem;
+  background-color: var(--umccr-callout-bg);
+  color: var(--umccr-fg-body);
+  font-size: 0.7rem;
+}
+
+.umccr-typeset .umccr-callout--green {
+  --umccr-callout: var(--umccr-green);
+  --umccr-callout-bg: var(--umccr-green-bg);
+  --umccr-callout-border: var(--umccr-green-border);
+  --umccr-callout-text: var(--umccr-green-text);
+}
+
+.umccr-typeset .umccr-callout--amber {
+  --umccr-callout: var(--umccr-amber);
+  --umccr-callout-bg: var(--umccr-amber-bg);
+  --umccr-callout-border: var(--umccr-amber-border);
+  --umccr-callout-text: var(--umccr-amber-text);
+}
+
+.umccr-typeset .umccr-callout--red {
+  --umccr-callout: var(--umccr-red);
+  --umccr-callout-bg: var(--umccr-red-bg);
+  --umccr-callout-border: var(--umccr-red-border);
+  --umccr-callout-text: var(--umccr-red-text);
+}
+
+.umccr-typeset .umccr-callout--violet {
+  --umccr-callout: var(--umccr-violet);
+  --umccr-callout-bg: var(--umccr-violet-bg);
+  --umccr-callout-border: var(--umccr-violet-border);
+  --umccr-callout-text: var(--umccr-violet-text);
+}
+
+.umccr-typeset .umccr-callout--slate {
+  --umccr-callout: var(--umccr-slate);
+  --umccr-callout-bg: var(--umccr-slate-bg);
+  --umccr-callout-border: var(--umccr-slate-border);
+  --umccr-callout-text: var(--umccr-slate-text);
+}
+
+.umccr-callout__icon {
+  position: absolute;
+  top: 0.95rem;
+  left: 0.9rem;
+  width: 0.85rem;
+  height: 0.85rem;
+  fill: var(--umccr-callout);
+}
+
+.umccr-callout > p {
+  margin: 0.6em 0;
+}
+
+.umccr-callout > :nth-child(2),
+.umccr-callout > .umccr-callout__title + p {
+  margin-top: 0;
+}
+
+/* Material's spacing, which umccr.css's own rule did not outweigh: 0.6rem under the last paragraph. */
+.umccr-callout > :last-child {
+  margin-bottom: 0.6rem;
+}
+
+aside.umccr-callout > .umccr-callout__title {
+  display: inline;
+  margin: 0;
+  color: var(--umccr-fg);
+  font-weight: 600;
+}
+
+aside.umccr-callout > .umccr-callout__title::after {
+  content: ': ';
+  white-space: pre;
+}
+
+aside.umccr-callout > .umccr-callout__title + p {
+  display: inline;
+}
+
+/* Collapsible: a bar with a rule on its left, and a chevron that turns when it opens. */
+.umccr-typeset details {
+  padding: 0 1rem 0 2.5rem;
+  border: 0;
+  border-left: 3px solid var(--umccr-callout-border);
+  border-radius: 0.4rem;
+}
+
+.umccr-typeset details[open] {
+  padding-bottom: 0.75rem;
+}
+
+.umccr-typeset details > summary {
+  display: block;
+  margin: 0 -1rem 0 -2.5rem;
+  padding: 0.65rem 2.4rem 0.65rem 2.5rem;
+  border-radius: 0 0.4rem 0.4rem 0;
+  color: var(--umccr-callout-text);
+  font-weight: 500;
+  list-style: none;
+  cursor: pointer;
+}
+
+.umccr-typeset details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.umccr-typeset details > summary .umccr-callout__icon {
+  top: 0.9rem;
+}
+
+.umccr-typeset details > summary::after {
+  position: absolute;
+  top: 0.85rem;
+  right: 0.8rem;
+  width: 1rem;
+  height: 1rem;
+  background-color: var(--umccr-callout);
+  content: '';
+  -webkit-mask: url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M6.22 3.22a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.75.75 0 0 1-1.06-1.06L9.94 8 6.22 4.28a.75.75 0 0 1 0-1.06"/></svg>')
+    center / contain no-repeat;
+  mask: url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M6.22 3.22a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.75.75 0 0 1-1.06-1.06L9.94 8 6.22 4.28a.75.75 0 0 1 0-1.06"/></svg>')
+    center / contain no-repeat;
+  transition: transform 0.25s;
+}
+
+.umccr-typeset details[open] > summary::after {
+  transform: rotate(90deg);
+}
+
+.umccr-typeset details > p {
+  margin: 0.6em 0;
+}
+
+.umccr-typeset details > :last-child {
+  margin-bottom: 0.6rem;
+}
+
+/* ---------------------------------------------------------------------------------------------------------------- *
+ * Diagrams (src/scripts/mermaid.ts): fitted to the page; a click on one that had to shrink shows it at full size and
+ * another fits it again. At full size it starts at the left edge and scrolls sideways; one narrower than the page is
+ * centred. */
+
+.umccr-typeset div.mermaid {
+  margin: 1em 0;
+  overflow-x: auto;
+  line-height: normal;
+  text-align: center;
+}
+
+.umccr-typeset div.mermaid.umccr-diagram-full {
+  --umccr-diagram-full: 1;
+  --umccr-diagram-cursor: zoom-out;
+}
+
+/* A diagram's text until it is drawn, or when it cannot be. */
+.umccr-typeset pre.mermaid {
+  margin: 1em 0;
+  color: var(--umccr-fg-muted);
+  font-size: 0.62rem;
+  white-space: pre-wrap;
+}

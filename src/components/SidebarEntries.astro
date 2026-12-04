@@ -1,0 +1,58 @@
+---
+// One level of the navigation: pages, and sections that open to show their pages. A section is open when the page
+// being read is in it, as in today's theme. In the drawer, an open section is a panel over the drawer and its title a
+// back arrow; on a phone, the current page has a button that opens "On this page" the same way.
+import { hasCurrent, type SidebarEntry, tocItems } from '../lib/navigation.ts';
+import Icon from './Icon.astro';
+import TocList from './TocList.astro';
+
+interface Props {
+  entries: SidebarEntry[];
+  level: number;
+}
+
+const { entries, level } = Astro.props;
+const { toc } = Astro.locals.starlightRoute;
+const headings = toc ? tocItems(toc.items) : [];
+---
+
+<ul class:list={['umccr-nav__list', `umccr-nav__list--level-${level}`]}>
+  {
+    entries.map((entry) =>
+      entry.type === 'link' ? (
+        <li class="umccr-nav__item">
+          <div class="umccr-nav__row">
+            <a
+              href={entry.href}
+              class:list={['umccr-nav__link', { 'umccr-nav__link--active': entry.isCurrent }]}
+              aria-current={entry.isCurrent ? 'page' : undefined}
+            >
+              {entry.label}
+            </a>
+            {entry.isCurrent && headings.length > 0 && (
+              <details class="umccr-nav__toc">
+                <summary class="umccr-nav__panel-title" aria-label="On this page" title="On this page">
+                  <Icon name="arrowLeft" class="umccr-nav__back" />
+                  <span>On this page</span>
+                  <Icon name="listUnordered" class="umccr-nav__toc-icon" />
+                </summary>
+                <TocList items={headings} />
+              </details>
+            )}
+          </div>
+        </li>
+      ) : (
+        <li class:list={['umccr-nav__item', 'umccr-nav__item--section']}>
+          <details open={hasCurrent(entry)}>
+            <summary class="umccr-nav__link umccr-nav__section umccr-nav__panel-title">
+              <Icon name="arrowLeft" class="umccr-nav__back" />
+              <span>{entry.label}</span>
+              <Icon name="chevronRight" class="umccr-nav__chevron" />
+            </summary>
+            <Astro.self entries={entry.entries} level={level + 1} />
+          </details>
+        </li>
+      ),
+    )
+  }
+</ul>

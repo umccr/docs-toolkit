@@ -1,0 +1,66 @@
+---
+// The chat panel: the launcher in the corner, and the panel docked on the right below the header, as umccr.js drew
+// them in v0.3. On a wide screen the page makes room for it; on a narrow one it covers the page. The panel asks
+// OrcaSonar (src/scripts/chat/panel.ts); ⌘I or Ctrl+I opens and closes it.
+import site from 'virtual:umccr/site';
+
+import Icon from './Icon.astro';
+---
+
+<umccr-chat class="umccr-chat-root" data-slug={site.slug}>
+  <button
+    type="button"
+    class="umccr-chat__launcher"
+    aria-controls="umccr-chat"
+    aria-expanded="false"
+    aria-keyshortcuts="Control+I"
+    data-chat-launcher
+  >
+    Ask the docs <kbd data-chat-key>Ctrl I</kbd>
+  </button>
+  <section class="umccr-chat" id="umccr-chat" hidden aria-label="Ask the UMCCR documentation" data-chat-panel>
+    <div class="umccr-chat__head">
+      <strong class="umccr-chat__title">Ask the docs</strong>
+      <span class="umccr-chat__service">OrcaSonar</span>
+      <button type="button" class="umccr-chat__icon" title="New conversation" aria-label="New conversation" data-chat-restart>
+        <Icon name="plus" />
+      </button>
+      <button type="button" class="umccr-chat__icon" title="Close" aria-label="Close" data-chat-close>
+        <Icon name="close" />
+      </button>
+    </div>
+    <div class="umccr-chat__toolbar">
+      <div class="umccr-modes" role="group" aria-label="Ask or search" data-chat-modes>
+        <button type="button" data-mode="ask" aria-pressed="true">Ask</button>
+        <button type="button" data-mode="search" aria-pressed="false">Search</button>
+      </div>
+      <label class="umccr-chat__scope">
+        <input type="checkbox" checked data-chat-scope />
+        This site only
+        <span class="umccr-chat__site">{site.title}</span>
+      </label>
+    </div>
+    <div class="umccr-chat__log" aria-live="polite" data-chat-log>
+      <p class="umccr-chat__empty" data-chat-empty>
+        Ask about anything in UMCCR documentation. Answers cite the pages they come from.
+      </p>
+    </div>
+    <form class="umccr-chat__form" data-chat-form>
+      <div class="umccr-chat__composer">
+        <textarea class="umccr-chat__question" rows="1" maxlength="1000" required aria-label="Your question" data-chat-question
+        ></textarea>
+        <button type="submit" class="umccr-chat__send" title="Send" aria-label="Send" data-chat-send>
+          <Icon name="arrowUp" />
+        </button>
+      </div>
+    </form>
+    <p class="umccr-chat__notice">
+      Answers come only from UMCCR documentation and can be wrong: check the sources. Questions and answers are kept for
+      30 days to improve answers.
+    </p>
+  </section>
+</umccr-chat>
+
+<script>
+  import '../scripts/chat/panel.ts';
+</script>

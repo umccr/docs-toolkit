@@ -1,0 +1,38 @@
+---
+// The header: the menu button (below desktop width), the logo and "UMCCR Docs", the site's name, then search, the
+// colour scheme, the site's repository and the account menu.
+import site from 'virtual:umccr/site';
+
+import Account from './Account.astro';
+import Icon from './Icon.astro';
+import Search from './Search.astro';
+import SiteTitle from './SiteTitle.astro';
+import ThemeSelect from './ThemeSelect.astro';
+
+const repository = site.repository ? new URL(site.repository).pathname.slice(1) : undefined;
+const { hasSidebar } = Astro.locals.starlightRoute;
+---
+
+<div class="umccr-header__inner">
+  {
+    hasSidebar && (
+      <button type="button" class="umccr-header__button umccr-header__menu" popovertarget="umccr-drawer" aria-label="Open the navigation" title="Navigation">
+        <Icon name="menu" />
+      </button>
+    )
+  }
+  <SiteTitle />
+  <div class="umccr-header__end">
+    <Search />
+    <ThemeSelect />
+    {
+      repository && (
+        <a class="umccr-source" href={site.repository} title="Go to repository">
+          <Icon name="github" class="umccr-source__icon" />
+          <span class="umccr-source__name">{repository}</span>
+        </a>
+      )
+    }
+    <Account />
+  </div>
+</div>

@@ -1,0 +1,36 @@
+---
+// The page as today's theme lays it out: the header across the top, then the navigation, the page and "On this page"
+// side by side, each column ruled off, and the footer with where the page came from. Below desktop width the
+// navigation is a drawer the menu button opens (a popover, so it works without scripts). The chat panel's launcher sits
+// in the corner of every page; the catalogue fills the platform's home page (src/scripts/catalogue.ts).
+import { hidden } from '../lib/navigation.ts';
+import Chat from './Chat.astro';
+import SiteFooter from './SiteFooter.astro';
+
+const route = Astro.locals.starlightRoute;
+const { hasSidebar } = route;
+// `hide: [navigation]` leaves the navigation out at desktop width only: below it, the drawer still has it, as Material's.
+const noNavigation = hidden(route).includes('navigation');
+---
+
+<div class="umccr-page">
+  <header class="umccr-header"><slot name="header" /></header>
+  <div class:list={['umccr-main', { 'umccr-main--no-navigation': noNavigation }]}>
+    {
+      hasSidebar && (
+        <nav class="umccr-sidebar" id="umccr-drawer" popover="auto" aria-label="Navigation">
+          <div class="umccr-sidebar__scroll">
+            <slot name="sidebar" />
+          </div>
+        </nav>
+      )
+    }
+    <div class="umccr-main__frame"><slot /></div>
+  </div>
+  <SiteFooter />
+</div>
+<Chat />
+
+<script>
+  import '../scripts/catalogue.ts';
+</script>

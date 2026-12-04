@@ -1,0 +1,355 @@
+/*
+ * Search (src/components/Search.astro): the box in the header and the matching pages below it, as today's theme
+ * has them, with the rows that ask the docs and search every site in the chat panel. Below tablet width the box is an
+ * icon that opens it across the header.
+ */
+
+.umccr-search {
+  display: block;
+  position: relative;
+}
+
+.umccr-search__form {
+  display: flex;
+  position: relative;
+  align-items: center;
+  height: 1.6rem;
+  border: 1px solid var(--umccr-border);
+  border-radius: 0.4rem;
+  background-color: var(--umccr-bg-subtle);
+  transition:
+    width 0.25s,
+    box-shadow 0.25s;
+}
+
+.umccr-search__form:hover {
+  border-color: var(--umccr-border-strong);
+}
+
+.umccr-search.is-open .umccr-search__form {
+  border-color: var(--umccr-accent);
+  background-color: var(--umccr-bg);
+  box-shadow: 0 0 0 3px var(--umccr-accent-bg);
+}
+
+.umccr-search__icon {
+  position: absolute;
+  left: 0.5rem;
+  width: 0.8rem;
+  height: 0.8rem;
+  color: var(--umccr-fg-muted);
+  pointer-events: none;
+}
+
+.umccr-search__input {
+  width: 100%;
+  height: 100%;
+  padding: 0 2.2rem 0 1.7rem;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--umccr-fg);
+  font-size: 0.65rem;
+}
+
+.umccr-search__input::placeholder {
+  color: var(--umccr-fg-muted);
+}
+
+.umccr-search.is-open .umccr-search__input::placeholder {
+  color: var(--umccr-fg-subtle);
+}
+
+.umccr-search__input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+}
+
+/* "/" focuses search. */
+.umccr-search__key {
+  position: absolute;
+  right: 0.4rem;
+  padding: 0 0.3rem;
+  border: 1px solid var(--umccr-border);
+  border-radius: 0.2rem;
+  background-color: var(--umccr-bg);
+  color: var(--umccr-fg-muted);
+  font-size: 0.5rem;
+  line-height: 1.6;
+  pointer-events: none;
+}
+
+.umccr-search.is-open .umccr-search__key {
+  display: none;
+}
+
+.umccr-search__close,
+.umccr-search__open {
+  display: none;
+}
+
+.umccr-search__output {
+  position: absolute;
+  top: 2rem;
+  right: 0;
+  left: 0;
+  z-index: 5;
+  max-height: 75vh;
+  overflow-y: auto;
+  border: 1px solid var(--umccr-border);
+  border-radius: 0.6rem;
+  background-color: var(--umccr-bg);
+  box-shadow: var(--umccr-shadow);
+}
+
+.umccr-search__output[hidden] {
+  display: none;
+}
+
+.umccr-search__meta {
+  margin: 0;
+  padding: 0.6rem 0.8rem 0.2rem 1.2rem;
+  color: var(--umccr-fg-muted);
+  font-size: 0.5rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.umccr-search__results {
+  margin: 0;
+  padding: 0 0 0.4rem;
+  list-style: none;
+}
+
+.umccr-search__result a {
+  display: block;
+  margin: 0 0.4rem;
+  padding: 0.45rem 0.8rem;
+  border-radius: 0.4rem;
+  color: var(--umccr-fg-muted);
+}
+
+.umccr-search__result a:hover,
+.umccr-search__result a:focus,
+.umccr-search__result a.is-active {
+  background-color: var(--umccr-bg-muted);
+  outline: none;
+}
+
+.umccr-search__title {
+  display: block;
+  margin: 0 0 0.1rem;
+  color: var(--umccr-fg);
+  font-size: 0.65rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.umccr-search__excerpt {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: 0.58rem;
+  line-height: 1.5;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.umccr-search__excerpt mark {
+  padding: 0 0.1em;
+  border-radius: 0.15rem;
+  background-color: var(--umccr-mark);
+  color: inherit;
+}
+
+/* Sections of a page, under it: their heading's title, as Material showed them. */
+.umccr-search__result--section a {
+  margin-left: 1.2rem;
+  padding-top: 0.3rem;
+}
+
+.umccr-search__result--section .umccr-search__title {
+  color: var(--umccr-fg-body);
+  font-size: 0.6rem;
+  font-weight: 500;
+}
+
+/* The rows that hand the question to the chat panel: asking the docs, first, and searching every site, last. */
+.umccr-search__chat[hidden] {
+  display: none;
+}
+
+.umccr-search__ask,
+.umccr-search__all {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0.4rem;
+  padding: 0.5rem 0.6rem;
+  border-radius: 0.4rem;
+  color: var(--umccr-fg-body);
+  font-size: 0.6rem;
+}
+
+.umccr-search__ask {
+  border: 1px solid var(--umccr-accent-border);
+  background-color: var(--umccr-accent-bg);
+}
+
+.umccr-search__ask::before {
+  flex-shrink: 0;
+  width: 0.35rem;
+  height: 0.35rem;
+  border-radius: 50%;
+  background-color: var(--umccr-accent);
+  content: '';
+}
+
+.umccr-search__ask strong {
+  color: var(--umccr-accent-strong);
+  font-weight: 600;
+}
+
+.umccr-search__ask span {
+  color: var(--umccr-fg-muted);
+}
+
+.umccr-search__ask kbd {
+  margin-left: auto;
+  padding: 0 0.25rem;
+  border: 1px solid var(--umccr-border);
+  border-radius: 0.2rem;
+  background-color: var(--umccr-bg);
+  color: var(--umccr-fg-muted);
+  font-size: 0.5rem;
+  visibility: hidden;
+}
+
+.umccr-search__ask:is(:focus, :hover, .is-active) kbd {
+  visibility: visible;
+}
+
+.umccr-search__all {
+  margin-top: 0;
+  border-top: 1px solid var(--umccr-border);
+  border-radius: 0;
+}
+
+.umccr-search__all::after {
+  margin-left: auto;
+  content: '→';
+}
+
+.umccr-search__ask:is(:focus, :hover, .is-active),
+.umccr-search__all:is(:focus, :hover, .is-active) {
+  background-color: var(--umccr-bg-muted);
+  color: var(--umccr-fg);
+  outline: none;
+}
+
+/* The keys stay at the foot of the results as they scroll. */
+.umccr-search__keys {
+  display: flex;
+  position: sticky;
+  bottom: 0;
+  align-items: center;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0.45rem 0.8rem;
+  border-top: 1px solid var(--umccr-border);
+  background-color: var(--umccr-bg-subtle);
+  color: var(--umccr-fg-muted);
+  font-size: 0.5rem;
+}
+
+.umccr-search__keys kbd {
+  padding: 0 0.25rem;
+  border: 1px solid var(--umccr-border);
+  border-radius: 0.2rem;
+  background-color: var(--umccr-bg);
+  color: var(--umccr-fg-muted);
+  font-size: 0.5rem;
+}
+
+.umccr-search__keys span + kbd {
+  margin-left: 0.5rem;
+}
+
+/* The page dims behind the open search, below the header. */
+.umccr-search.is-open::before {
+  position: fixed;
+  inset: var(--umccr-header-height) 0 0;
+  z-index: 3;
+  background-color: var(--umccr-overlay);
+  content: '';
+  pointer-events: none;
+}
+
+@media (min-width: 60em) {
+  .umccr-search__panel {
+    width: 12rem;
+    margin-right: 0.2rem;
+    transition: width 0.25s;
+  }
+
+  .umccr-search.is-open .umccr-search__panel {
+    width: 26rem;
+  }
+}
+
+/* Below tablet width: an icon, and when open, the box across the header and the results below it. */
+@media (max-width: 59.984375em) {
+  .umccr-search__open {
+    display: inline-flex;
+  }
+
+  .umccr-search__panel {
+    display: none;
+  }
+
+  .umccr-search.is-open .umccr-search__panel {
+    display: block;
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: 0;
+    z-index: 6;
+    height: var(--umccr-header-height);
+    padding: 0.45rem 0.6rem;
+    border-bottom: 1px solid var(--umccr-border);
+    background-color: var(--umccr-bg);
+  }
+
+  .umccr-search.is-open .umccr-search__key {
+    display: none;
+  }
+
+  .umccr-search__close {
+    display: inline-flex;
+    position: absolute;
+    right: 0.3rem;
+    padding: 0.3rem;
+    border: 0;
+    background: none;
+    color: var(--umccr-fg-muted);
+    cursor: pointer;
+  }
+
+  .umccr-search__close svg {
+    width: 0.8rem;
+    height: 0.8rem;
+  }
+
+  .umccr-search__output {
+    position: fixed;
+    top: calc(var(--umccr-header-height) + 0.4rem);
+    right: 0.4rem;
+    left: 0.4rem;
+    max-height: calc(100vh - var(--umccr-header-height) - 0.8rem);
+  }
+
+  .umccr-search__keys {
+    display: none;
+  }
+}

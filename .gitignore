@@ -1,17 +1,16 @@
-# Build output: never commit a generated site. `make sites` builds the examples into build/sites/, and every build
-# works in a .umccr-docs/ folder beside its mkdocs.yml. Hatch leaves out of the package whatever this file ignores.
+# Build output: never commit a generated site. `make sites` builds the examples into build/sites/, and `build`'s
+# default --site-dir is site/.
 site/
 build/
 dist/
-.umccr-docs/
 
-# Python
-__pycache__/
-*.py[cod]
-*.egg-info/
-.venv/
-.pytest_cache/
-.ruff_cache/
+# Node.js and Astro: the dependencies, Astro's generated types, and the site the last build staged (docs/astro-starlight.md).
+node_modules/
+.astro/
+src/content/docs/
+src/content/files/
+src/data/site.json
+.sites/
 
 # Local state and credentials
 .env

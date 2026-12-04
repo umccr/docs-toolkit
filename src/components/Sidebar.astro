@@ -1,0 +1,38 @@
+---
+// The navigation. Below desktop width it is the drawer, as Material draws it: a header in the accent colour with the
+// logo and the site's name, the repository under it, then the pages; a section opens as a panel over the drawer,
+// with a back arrow (SidebarEntries.astro).
+import site from 'virtual:umccr/site';
+
+import logo from '../assets/logo.svg';
+import Icon from './Icon.astro';
+import SidebarEntries from './SidebarEntries.astro';
+
+const { sidebar } = Astro.locals.starlightRoute;
+const repository = site.repository ? new URL(site.repository).pathname.slice(1) : undefined;
+---
+
+<div class="umccr-drawer__title">
+  <a class="umccr-drawer__logo" href="/platform/" title="All UMCCR documentation"><img src={logo.src} alt="" width="48" height="48" /></a>
+  <span class="umccr-drawer__site">{site.title}</span>
+</div>
+{
+  repository && (
+    <div class="umccr-drawer__source">
+      <a class="umccr-source" href={site.repository} title="Go to repository">
+        <Icon name="github" class="umccr-source__icon" />
+        <span class="umccr-source__name">{repository}</span>
+      </a>
+    </div>
+  )
+}
+<SidebarEntries entries={sidebar} level={0} />
+
+<script>
+  // A link to a heading on this page closes the drawer, so the heading shows.
+  const drawer = document.getElementById('umccr-drawer');
+  drawer?.addEventListener('click', (event) => {
+    const link = event.target instanceof Element ? event.target.closest('a[href^="#"]') : null;
+    if (link && drawer.matches(':popover-open')) drawer.hidePopover();
+  });
+</script>

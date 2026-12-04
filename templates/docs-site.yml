@@ -1,0 +1,16 @@
+# A docs.umccr.org site's settings, for toolkit v1.0.0. Copy to docs-site.yml at your repository's root, fill in the
+# <...> values, and check it with `umccr-docs check`. See https://docs.umccr.org/platform/authoring/.
+slug: <slug>                                   # the site's path, docs.umccr.org/<slug>/: lowercase letters, digits, hyphens
+title: <Site name>
+description: <One line about the site>         # optional: shown in the catalogue and search engines
+repository: https://github.com/<owner>/<repo>  # optional: each page links its file here
+docs: docs                                     # the folder that holds the pages, from this file
+# branch: main                                 # optional: the branch the GitHub links name, if not main
+# home: Home.md                                # optional: the page to publish as the site's front page, if not index.md
+
+# Optional: list pages in order. Without nav, pages are ordered by folder and file name, as MkDocs ordered them.
+# nav:
+#   - Home: index.md
+#   - Guide:
+#       - guide/setup.md
+#       - guide/writing.md

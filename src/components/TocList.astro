@@ -1,0 +1,23 @@
+---
+// One level of "On this page": each heading, then the headings under it.
+import type { TocItem } from '../lib/navigation.ts';
+
+interface Props {
+  items: TocItem[];
+}
+
+const { items } = Astro.props;
+---
+
+<ul class="umccr-toc__list">
+  {
+    items.map((item) => (
+      <li>
+        <a class="umccr-toc__link" href={`#${item.slug}`} data-umccr-toc-link={item.slug}>
+          {item.text}
+        </a>
+        {item.children.length > 0 && <Astro.self items={item.children} />}
+      </li>
+    ))
+  }
+</ul>

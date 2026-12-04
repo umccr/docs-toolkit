@@ -1,0 +1,18 @@
+---
+// The page, and "On this page" beside it from tablet width up. The column is there on a page without headings too,
+// empty, as in today's theme, so the page sits in the same place on every page; only `hide: [toc]` leaves it out.
+import { hidden } from '../lib/navigation.ts';
+
+const toc = !hidden(Astro.locals.starlightRoute).includes('toc');
+---
+
+<div class="umccr-columns">
+  <div class="umccr-columns__page"><slot /></div>
+  {
+    toc && (
+      <aside class="umccr-toc-column" aria-label="On this page">
+        <slot name="right-sidebar" />
+      </aside>
+    )
+  }
+</div>

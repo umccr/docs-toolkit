@@ -1,0 +1,15 @@
+---
+// One of the theme's Octicons (src/lib/icons.ts), as an inline SVG in the colour of its text.
+import { ICONS, type IconName } from '../lib/icons.ts';
+
+interface Props {
+  name: IconName;
+  class?: string;
+}
+
+const { name, class: className } = Astro.props;
+---
+
+<svg class={className} viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="currentColor">
+  {ICONS[name].map((d) => <path d={d} />)}
+</svg>

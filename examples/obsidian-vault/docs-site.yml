@@ -1,0 +1,24 @@
+# The example vault's settings: a synthetic vault with every part of Obsidian the toolkit's adapter supports
+# (scripts/obsidian/), built in CI with the other examples.
+slug: example-vault
+title: Example vault
+description: A synthetic Obsidian vault for the docs.umccr.org Obsidian adapter.
+repository: https://github.com/umccr/docs-toolkit
+docs: vault
+home: Home.md
+format: obsidian
+properties:
+  - status
+  - priority
+  - lead
+  - members
+  - domains
+  - updated
+obsidian:
+  prefer_folders:
+    - Projects
+  sort_orders:
+    priority:
+      - Low
+      - Medium
+      - High

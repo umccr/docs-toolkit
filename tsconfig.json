@@ -1,0 +1,12 @@
+{
+  "extends": "astro/tsconfigs/strict",
+  "include": [".astro/types.d.ts", "*.mjs", "*.ts", "src/**/*", "scripts/**/*", "tests/**/*.ts"],
+  "exclude": ["dist"],
+  "compilerOptions": {
+    // scripts/ runs on Node.js as it is, with its types stripped: only syntax that strips away, and imports that name
+    // the .ts file.
+    "erasableSyntaxOnly": true,
+    "allowImportingTsExtensions": true,
+    "types": ["node"]
+  }
+}

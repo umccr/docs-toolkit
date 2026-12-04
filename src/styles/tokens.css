@@ -1,0 +1,164 @@
+/*
+ * The theme's colours, one set per scheme, as today's umccr.css has them: Tailwind's slate greys and blue accent. The
+ * scheme is <html data-theme>, which src/scripts/theme.js sets before the page is drawn. Everything else takes its
+ * colours from these.
+ */
+
+:root,
+:root[data-theme='light'] {
+  --umccr-bg: #ffffff;
+  --umccr-bg-subtle: #f8fafc;
+  --umccr-bg-muted: #f1f5f9;
+  --umccr-border: #e2e8f0;
+  --umccr-border-strong: #cbd5e1;
+  --umccr-fg: #0f172a;
+  --umccr-fg-body: #334155;
+  --umccr-fg-muted: #64748b;
+  --umccr-fg-subtle: #94a3b8;
+  --umccr-accent: #2563eb;
+  --umccr-accent-strong: #1d4ed8;
+  --umccr-accent-bg: #eff6ff;
+  --umccr-accent-border: #bfdbfe;
+  --umccr-mark: #fef3c7;
+  --umccr-inline-code-bg: #f1f5f9;
+  --umccr-inline-code-fg: #1e293b;
+  --umccr-shadow: 0 1px 2px rgb(15 23 42 / 0.05), 0 8px 24px rgb(15 23 42 / 0.08);
+  --umccr-overlay: rgb(15 23 42 / 0.35);
+
+  /* Callouts: accent (icon, rule), background and border, per colour. */
+  --umccr-blue: #2563eb;
+  --umccr-blue-bg: #eff6ff;
+  --umccr-blue-border: #bfdbfe;
+  --umccr-blue-text: #1e40af;
+  --umccr-green: #059669;
+  --umccr-green-bg: #ecfdf5;
+  --umccr-green-border: #a7f3d0;
+  --umccr-green-text: #047857;
+  --umccr-amber: #d97706;
+  --umccr-amber-bg: #fffbeb;
+  --umccr-amber-border: #fde68a;
+  --umccr-amber-text: #92400e;
+  --umccr-red: #dc2626;
+  --umccr-red-bg: #fef2f2;
+  --umccr-red-border: #fecaca;
+  --umccr-red-text: #b91c1c;
+  --umccr-violet: #7c3aed;
+  --umccr-violet-bg: #f5f3ff;
+  --umccr-violet-border: #ddd6fe;
+  --umccr-violet-text: #6d28d9;
+  --umccr-slate: #64748b;
+  --umccr-slate-bg: #f8fafc;
+  --umccr-slate-border: #e2e8f0;
+  --umccr-slate-text: #475569;
+
+  /* Code blocks are dark in both schemes. */
+  --umccr-code-bg: #0f172a;
+  --umccr-code-border: #1e293b;
+  --umccr-code-fg: #e2e8f0;
+  --umccr-code-muted: #94a3b8;
+}
+
+:root[data-theme='dark'] {
+  --umccr-bg: #0b1120;
+  --umccr-bg-subtle: #0f172a;
+  --umccr-bg-muted: #1e293b;
+  --umccr-border: #1e293b;
+  --umccr-border-strong: #334155;
+  --umccr-fg: #f1f5f9;
+  --umccr-fg-body: #cbd5e1;
+  --umccr-fg-muted: #94a3b8;
+  --umccr-fg-subtle: #64748b;
+  --umccr-accent: #60a5fa;
+  --umccr-accent-strong: #93c5fd;
+  --umccr-accent-bg: rgb(59 130 246 / 0.12);
+  --umccr-accent-border: rgb(96 165 250 / 0.35);
+  --umccr-mark: rgb(250 204 21 / 0.25);
+  --umccr-inline-code-bg: #1e293b;
+  --umccr-inline-code-fg: #e2e8f0;
+  --umccr-shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px rgb(0 0 0 / 0.4);
+  --umccr-overlay: rgb(2 6 23 / 0.6);
+
+  --umccr-blue: #60a5fa;
+  --umccr-blue-bg: rgb(59 130 246 / 0.1);
+  --umccr-blue-border: rgb(96 165 250 / 0.3);
+  --umccr-blue-text: #93c5fd;
+  --umccr-green: #34d399;
+  --umccr-green-bg: rgb(16 185 129 / 0.1);
+  --umccr-green-border: rgb(52 211 153 / 0.3);
+  --umccr-green-text: #6ee7b7;
+  --umccr-amber: #fbbf24;
+  --umccr-amber-bg: rgb(245 158 11 / 0.1);
+  --umccr-amber-border: rgb(251 191 36 / 0.3);
+  --umccr-amber-text: #fcd34d;
+  --umccr-red: #f87171;
+  --umccr-red-bg: rgb(239 68 68 / 0.1);
+  --umccr-red-border: rgb(248 113 113 / 0.3);
+  --umccr-red-text: #fca5a5;
+  --umccr-violet: #a78bfa;
+  --umccr-violet-bg: rgb(139 92 246 / 0.1);
+  --umccr-violet-border: rgb(167 139 250 / 0.3);
+  --umccr-violet-text: #c4b5fd;
+  --umccr-slate: #94a3b8;
+  --umccr-slate-bg: rgb(148 163 184 / 0.08);
+  --umccr-slate-border: #334155;
+  --umccr-slate-text: #cbd5e1;
+
+  --umccr-code-bg: #0f172a;
+  --umccr-code-border: #1e293b;
+}
+
+:root {
+  --umccr-font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --umccr-font-mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  --umccr-header-height: 2.55rem;
+  /* A raised box's shadow: the question box, and the pressed half of the Ask or Search switch. */
+  --umccr-shadow-small: 0 1px 2px rgb(15 23 42 / 0.05);
+
+  /* Code: dark in both schemes, with Shiki's colours (src/markdown/rehype-code-blocks.ts) for each kind of token. */
+  --umccr-code-foreground: var(--umccr-code-fg);
+  --umccr-code-background: var(--umccr-code-bg);
+  --umccr-code-token-keyword: #c4b5fd;
+  --umccr-code-token-string: #86efac;
+  --umccr-code-token-string-expression: #86efac;
+  --umccr-code-token-function: #93c5fd;
+  --umccr-code-token-constant: #fdba74;
+  --umccr-code-token-parameter: #f9a8d4;
+  --umccr-code-token-punctuation: var(--umccr-code-muted);
+  --umccr-code-token-comment: #64748b;
+  --umccr-code-token-link: #93c5fd;
+  --umccr-code-deleted: #fca5a5;
+  --umccr-code-inserted: #86efac;
+
+  /* Diagrams (src/lib/diagram-css.ts), as Material sets them from its own colours. */
+  --umccr-diagram-font-family: var(--umccr-font);
+  --umccr-diagram-edge-color: var(--umccr-inline-code-fg);
+  --umccr-diagram-label-bg-color: var(--umccr-bg);
+  --umccr-diagram-label-fg-color: var(--umccr-inline-code-fg);
+  --umccr-diagram-node-bg-color: var(--umccr-accent-bg);
+  --umccr-diagram-node-fg-color: var(--umccr-accent-strong);
+  --umccr-diagram-sequence-actor-bg-color: var(--umccr-diagram-label-bg-color);
+  --umccr-diagram-sequence-actor-border-color: var(--umccr-diagram-node-fg-color);
+  --umccr-diagram-sequence-actor-fg-color: var(--umccr-diagram-label-fg-color);
+  --umccr-diagram-sequence-actor-line-color: var(--umccr-fg-subtle);
+  --umccr-diagram-sequence-actorman-bg-color: var(--umccr-diagram-label-bg-color);
+  --umccr-diagram-sequence-actorman-line-color: var(--umccr-diagram-node-fg-color);
+  --umccr-diagram-sequence-box-bg-color: var(--umccr-diagram-node-bg-color);
+  --umccr-diagram-sequence-box-fg-color: var(--umccr-diagram-edge-color);
+  --umccr-diagram-sequence-label-bg-color: var(--umccr-diagram-node-bg-color);
+  --umccr-diagram-sequence-label-fg-color: var(--umccr-diagram-node-fg-color);
+  --umccr-diagram-sequence-loop-bg-color: var(--umccr-diagram-node-bg-color);
+  --umccr-diagram-sequence-loop-border-color: var(--umccr-diagram-node-fg-color);
+  --umccr-diagram-sequence-loop-fg-color: var(--umccr-diagram-edge-color);
+  --umccr-diagram-sequence-message-fg-color: var(--umccr-diagram-edge-color);
+  --umccr-diagram-sequence-message-line-color: var(--umccr-diagram-edge-color);
+  --umccr-diagram-sequence-note-bg-color: var(--umccr-diagram-label-bg-color);
+  --umccr-diagram-sequence-note-border-color: var(--umccr-diagram-label-fg-color);
+  --umccr-diagram-sequence-note-fg-color: var(--umccr-diagram-edge-color);
+  --umccr-diagram-sequence-number-bg-color: var(--umccr-diagram-node-fg-color);
+  --umccr-diagram-sequence-number-fg-color: #fff;
+
+  /* Starlight's own layout, which its page frame still reads: no padding of its own, and the header's height. */
+  --sl-main-pad: 0;
+  --sl-nav-height: var(--umccr-header-height);
+  --sl-mobile-toc-height: 0rem;
+}

@@ -1,0 +1,29 @@
+# The showcase: every part of a page the theme draws, for working on the look locally (`make preview`) and comparing
+# it with v0.3, which builds the same pages from mkdocs.yml beside this file (`make compare`). Synthetic content only.
+slug: example-showcase
+title: Showcase
+description: Every part of a page the docs.umccr.org theme draws, on synthetic pages.
+repository: https://github.com/umccr/docs-toolkit
+docs: docs
+
+nav:
+  - Home: index.md
+  - Getting started:
+      - start/install.md
+      - start/preview.md
+  - Writing:
+      - write/text.md
+      - write/callouts.md
+      - Callouts, Starlight's way: write/callouts-directives.md
+      - write/code.md
+      - write/tables.md
+      - write/images.md
+  - Reference:
+      - reference/long-page.md
+      - Deeper:
+          - reference/deep/nested/page.md
+          - Deepest:
+              - reference/deep/nested/deepest.md
+      - reference/no-heading.md
+      - reference/quiet.md
+  - All UMCCR documentation: /platform/
