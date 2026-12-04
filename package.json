@@ -17,7 +17,7 @@
     "umccr-docs": "node scripts/cli.ts",
     "astro": "astro",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit && astro check",
+    "typecheck": "astro sync && tsc --noEmit && astro check",
     "sonar-types": "openapi-typescript src/lib/orcasonar/openapi.yaml -o src/lib/orcasonar/schema.d.ts"
   },
   "dependencies": {
