@@ -37,6 +37,8 @@ What changes for a site:
 - **Search runs WebAssembly** (Pagefind): docs-platform's Content Security Policy needs `'wasm-unsafe-eval'` in
   `script-src`. Its worker is a file on the site, `pagefind/pagefind-worker.js`, which `script-src 'self'` allows.
 - **A title written with `\"` in front matter** reads as a quotation mark, as YAML has it; `v0.3` left the backslash.
+- **An Obsidian callout's title** shows its quotation marks as written; `v0.3` put a backslash before each. A
+  backslash in a property in a Bases table shows as written too.
 
 The commands keep their names and options: `check`, `build`, `serve`, `verify-site`, `export-kb` and `publish`, and
 `fetch`, new, which clones a site's repository into `.sites/` for a preview. `preprocess` is gone. `export-kb` keeps

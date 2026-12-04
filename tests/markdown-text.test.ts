@@ -119,5 +119,6 @@ describe('headingAnchor', () => {
   it('makes the ids Astro gives headings', () => {
     expect(headingAnchor('Pages & views')).toBe('pages--views');
     expect(headingAnchor('Set up <code>x</code>')).toBe('set-up-x');
+    expect(headingAnchor('Use <scr<b>ipt>')).toBe('use-ipt');
   });
 });

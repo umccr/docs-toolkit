@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 
 import { evaluate, renderQuery as renderBase, UnsupportedBase } from '../scripts/obsidian/bases.ts';
 import { convertCallouts } from '../scripts/obsidian/callouts.ts';
-import { type Report, rewriteWikilinks, wikilinkToMarkdown } from '../scripts/obsidian/links.ts';
+import { formatValue, type Report, rewriteWikilinks, wikilinkToMarkdown } from '../scripts/obsidian/links.ts';
 import { mapped } from '../scripts/obsidian/mapped.ts';
 import { insertProperties, propertiesBlock } from '../scripts/obsidian/properties.ts';
 import * as tasks from '../scripts/obsidian/tasks.ts';
@@ -294,6 +294,29 @@ describe('Bases tables', () => {
   });
 });
 
+describe('front matter values in a table cell', () => {
+  const cell = (value: unknown) => {
+    const { problems, warnings, report } = recorder();
+    return { cell: formatValue(value, HOME, vault(), report), problems, warnings };
+  };
+
+  it('keeps backslashes and pipes as text, and a wikilink as written', () => {
+    expect(cell('C:\\data | [[alpha|a\\b]]')).toEqual({
+      cell: 'C:\\\\data \\| [a\\\\b](Projects/alpha.md)',
+      problems: [],
+      warnings: [],
+    });
+  });
+
+  it('escapes a link to a missing note once', () => {
+    expect(cell('[[nope|a\\b]]')).toEqual({
+      cell: '\\[\\[nope\\|a\\\\b\\]\\]',
+      problems: [],
+      warnings: ['-: frontmatter [[nope]] does not match any note'],
+    });
+  });
+});
+
 describe('callouts', () => {
   const convert = (text: string) => convertCallouts(mapped(text)).text;
 
@@ -308,7 +331,8 @@ describe('callouts', () => {
     expect(convert('> [!caution]-\n> Hidden\n').startsWith('??? warning\n')).toBe(true);
     expect(convert('> [!faq]+ Open\n> Text\n').startsWith('???+ question "Open"')).toBe(true);
     expect(convert('> [!unknown] Odd\n> Text\n').startsWith('!!! note "Odd"')).toBe(true);
-    expect(convert('> [!note] Say "hi"\n> Text\n').startsWith('!!! note "Say \\"hi\\""')).toBe(true);
+    // Staging reads the title up to the last quote, so quotes inside it are written as they are.
+    expect(convert('> [!note] Say "hi"\n> Text\n').startsWith('!!! note "Say "hi""\n')).toBe(true);
   });
 
   it('writes a callout with no text as one blank line', () => {

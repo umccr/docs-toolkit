@@ -297,5 +297,11 @@ export function lineOf(text: string, needle: string): number | undefined {
  * reach it on the site.
  */
 export function headingAnchor(heading: string): string {
-  return slug(heading.normalize('NFC').replace(/<\/?[^>]*>/g, '').trim());
+  // Tags out until nothing changes. One pass already leaves no `<…>`; the loop makes that plain, to CodeQL too.
+  let text = heading.normalize('NFC');
+  for (let previous = ''; previous !== text; ) {
+    previous = text;
+    text = text.replace(/<\/?[^>]*>/g, '');
+  }
+  return slug(text.trim());
 }

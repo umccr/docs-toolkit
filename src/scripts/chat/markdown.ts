@@ -145,11 +145,14 @@ function blocks(lines: string[]): MarkdownNode[] {
 
 /** A fenced code block from lines[start] into out; one still open runs to the end. Returns the next line's index. */
 function fencedCode(lines: string[], start: number, fence: string, out: MarkdownNode[]): number {
-  const mark = fence.startsWith('`') ? '`' : '~';
-  const close = new RegExp(`^ {0,3}${mark}{${fence.length},}[ \\t]*$`);
+  // A fence of the same character, at least as long, with nothing after it.
+  const closes = (line: string) => {
+    const run = /^ {0,3}(`+|~+)[ \t]*$/.exec(line)?.[1];
+    return run !== undefined && run[0] === fence[0] && run.length >= fence.length;
+  };
   const code: string[] = [];
   let i = start + 1;
-  while (i < lines.length && !close.test(lines[i]!)) {
+  while (i < lines.length && !closes(lines[i]!)) {
     code.push(lines[i]!);
     i += 1;
   }

@@ -63,7 +63,8 @@ export function convertCallouts(text: Mapped): Mapped {
       const { indent = '', type = '', fold = '', title = '' } = start.groups!;
       const kind = TYPES[type.toLowerCase()] ?? 'note';
       const marker = fold === '-' ? '???' : fold === '+' ? '???+' : '!!!';
-      const heading = title.trim().replace(/"/g, '\\"');
+      // Quotes stay as they are: staging reads the title up to the line's last quote, with no escapes.
+      const heading = title.trim();
       edits.push({
         start: starts[i]!,
         end: starts[i]! + lines[i]!.length,

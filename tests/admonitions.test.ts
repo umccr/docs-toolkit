@@ -17,6 +17,7 @@ describe("MkDocs' callouts, as directives", () => {
     ['??? info "Folded detail"', ':::info[Folded detail]{collapsible}'],
     ['???+ success', ':::success{collapsible open}'],
     ['!!! danger inline end "Side [note]"', ':::danger[Side \\[note\\]]'],
+    ['!!! note "Say "hi""', ':::note[Say "hi"]'],
     ['!!!tip', ':::tip'],
   ])('%s is %s', (marker, directive) => {
     expect(convert(`${marker}\n    Text.\n`)).toBe(`${directive}\nText.\n:::`);

@@ -57,6 +57,9 @@ describe('chat panel Markdown', () => {
       '<blockquote><p>quoted</p></blockquote><hr></hr><h4>Steps</h4><p>one<br></br>two</p>',
     );
     expect(render('```\n<b>kept</b> **as is**\n```')).toBe('<pre><code>&lt;b>kept&lt;/b> **as is**</code></pre>');
+    // Only a fence of the same character, at least as long, closes one.
+    expect(render('~~~\n```\n~~\n~~~~\nafter')).toBe('<pre><code>```\n~~</code></pre><p>after</p>');
+    expect(render('````\n```\n  ````  \nafter')).toBe('<pre><code>```</code></pre><p>after</p>');
   });
 
   it('leaves snake_case, globs and arithmetic alone', () => {

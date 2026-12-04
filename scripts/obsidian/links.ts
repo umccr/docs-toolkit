@@ -142,15 +142,18 @@ export function formatValue(value: unknown, from: Note, vault: Vault, report: Re
   if (typeof value === 'boolean') return value ? 'yes' : 'no';
   if (value instanceof Date) return isoDate(value);
   return valueText(value)
+    // Backslashes first, so the cell shows them. A link escapes its own, so a wikilink gets them back as written.
+    .replace(/\\/g, '\\\\')
     .replace(WIKILINK, (whole, _embed: string, inner: string) => {
+      const written = (text: string) => text.replace(/\\\\/g, '\\');
       try {
-        return wikilinkToMarkdown(inner, from, vault);
+        return wikilinkToMarkdown(written(inner), from, vault);
       } catch (error) {
         if (!isLinkError(error)) throw error;
         if (isMissing(error)) {
           report.warning(undefined, `frontmatter ${error.message}`);
           // Escaped, so the wikilink step that runs after the Bases tables leaves it alone.
-          return escapeLabel(whole);
+          return escapeLabel(written(whole));
         }
         report.problem(undefined, `frontmatter ${error.message}`);
         return inner;
