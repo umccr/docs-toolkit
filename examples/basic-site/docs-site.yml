@@ -1,0 +1,13 @@
+# The basic example's settings for toolkit v1.0.0, which builds with Astro; mkdocs.yml beside it is for v0.3.
+slug: example-basic
+title: Example site
+description: A synthetic site that exercises the docs.umccr.org theme and build.
+repository: https://github.com/umccr/docs-toolkit
+docs: docs
+
+nav:
+  - Home: index.md
+  - Guide:
+      - guide/getting-started.md
+      - guide/writing.md
+      - guide/components.md

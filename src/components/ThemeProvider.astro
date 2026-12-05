@@ -1,0 +1,7 @@
+---
+// The colour scheme before the page is drawn (src/scripts/theme.js). A file the page loads, never an inline script,
+// and never inlined into the page as a data: URL, which the Content Security Policy would refuse too.
+import theme from '../scripts/theme.js?url&no-inline';
+---
+
+<script is:inline src={theme}></script>

@@ -8,6 +8,60 @@ Releases up to `v0.3.1` were tagged in [umccr/docs-platform](https://github.com/
 are in its [changelog](https://github.com/umccr/docs-platform/blob/main/docs/site/changelog.md). This repository has
 the same history, and the tags from `v0.2.0` on the same files.
 
+## Unreleased
+
+`v1.0.0`: the toolkit in TypeScript, building every site with Astro and Starlight in the look it has today
+([Moving to Astro and Starlight](docs/astro-starlight.md)). A site moves to it with a `docs-site.yml` in place of its
+`mkdocs.yml`, and docs-platform installs it with pnpm rather than pip. Every page keeps its URL. It goes out as
+`v1.0.0-rc.1` first, a pre-release no site builds with unless pinned to it.
+
+What changes for a site:
+
+- **Settings:** `docs-site.yml` replaces `mkdocs.yml`, with simpler keys: `slug`, `title`, `description`,
+  `repository`, `branch`, `docs`, `home`, `nav`, `format`, `properties` and `obsidian`. On a repository that still
+  has a `mkdocs.yml`, `check` prints it written as `docs-site.yml`, with a note for each key it leaves out.
+  `templates/docs-site.yml` replaces the `mkdocs.yml` templates.
+- **Links to headings are always checked,** as `validation: anchors: warn` did: a link to a heading that is not there
+  stops the build, in every site. An `id` in the page's own HTML counts, so `<a id="name"></a>` marks a place that is
+  not a heading.
+- **Markdown:** Starlight's callouts, `:::note`, `:::tip`, `:::caution` and `:::danger`, are the documented syntax;
+  `!!!` and `???` callouts still work. Content tabs, attribute lists, `++keys++`, `==highlight==`, definition lists,
+  abbreviations and inline code highlighting stop the build, with the line and what to write instead. None of the 254
+  pages of the live sites used them on 2026-12-01.
+- **Pages are `.md` files only:** `.markdown` and Markdown's other extensions, `.mdx` and `.mdoc` stop the build.
+- **The look is the same,** drawn by the theme's own components in place of Starlight's, with `umccr.css` ported.
+  Search keeps its "Ask the docs" and "Search all UMCCR documentation" rows, and adds the sections of a page that
+  match. The chat panel opens with ⌘I or Ctrl+I; ⌘K, Ctrl+K and `/` stay search. Pages load in full where Material
+  swapped them in place, so the chat panel keeps its conversation, open or closed, from page to page. A page's
+  `hide: [navigation]` hides the sidebar at desktop width only, as Material did.
+- **Search runs WebAssembly** (Pagefind): docs-platform's Content Security Policy needs `'wasm-unsafe-eval'` in
+  `script-src`. Its worker is a file on the site, `pagefind/pagefind-worker.js`, which `script-src 'self'` allows.
+- **A title written with `\"` in front matter** reads as a quotation mark, as YAML has it; `v0.3` left the backslash.
+- **An Obsidian callout's title** shows its quotation marks as written; `v0.3` put a backslash before each. A
+  backslash in a property in a Bases table shows as written too.
+
+The commands keep their names and options: `check`, `build`, `serve`, `verify-site`, `export-kb` and `publish`, and
+`fetch`, new, which clones a site's repository into `.sites/` for a preview. `preprocess` is gone. `export-kb` keeps
+`v0.3`'s document ids, so OrcaSonar's citations keep working. `verify-site` takes `--slug`, and then refuses a page
+that loads scripts from another site's folder.
+
+Inside the toolkit:
+
+- Node.js 24, which runs the TypeScript directly, and pnpm 10 through corepack; Astro `7.4.13` with Starlight
+  `0.43.1`; Mermaid `11.17.2` from npm, loaded only on a page with a diagram; the AWS SDK v3 for `publish`.
+- The theme's browser code is files of TypeScript, none inline: the colour scheme, search, "On this page", copy
+  buttons, diagrams, the account menu, the catalogue and the chat panel. The chat panel's client for OrcaSonar takes its
+  types from a pinned copy of OrcaSonar's `openapi.yaml` (`pnpm sonar-types`), and builds answers into elements, never
+  HTML.
+- Tests are Vitest, with happy-dom for the browser code; `make check` runs `pnpm audit` and the types; `make compare`
+  shows the showcase, `examples/showcase/`, as `v0.3` and `v1.0.0` draw it, side by side.
+- The examples: the basic site writes keys as `<kbd>`, highlighting as `<mark>`, and its definition list as a list;
+  the example vault's notes are unchanged.
+- **Removed:** the Python toolkit (`src/umccr_docs/`, `pyproject.toml`, `requirements/`, `.python-version`), its tests
+  (`tests/*.py`, `tests/js/`), the theme's copy of Mermaid, the Zensical bake-off's pins, the `mkdocs.yml` files of
+  these pages, the examples and the templates, and Python from the Makefile, CI and the pre-commit hooks. `v0.3` keeps
+  them, on the `v0.3` branch, for `v0.3.x` fixes until every site has moved.
+
 ## v0.3.3
 
 A security fix, and a patch release: no site needs a change. None of the sites used what is now refused.

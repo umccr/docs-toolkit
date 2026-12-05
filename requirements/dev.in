@@ -1,7 +1,0 @@
-# pytest and ruff, for `make test`, `make check` and CI, installed with hashes:
-#   pip install --require-hashes -r requirements/dev.txt
-# Regenerate after editing:
-#   uv pip compile --generate-hashes --python-version 3.12 --universal requirements/dev.in -o requirements/dev.txt
-# The other checks are pre-commit hooks, pinned in .pre-commit-config.yaml.
-pytest==9.1.1
-ruff==0.16.9

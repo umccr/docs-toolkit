@@ -1,0 +1,27 @@
+---
+// The previous and next pages, in the navigation's order. Front matter `hide: [footer]` leaves them out, as in v0.3.
+import { hidden as hiddenParts } from '../lib/navigation.ts';
+
+const route = Astro.locals.starlightRoute;
+const hidden = hiddenParts(route).includes('footer');
+const { prev, next } = route.pagination;
+---
+
+{
+  !hidden && (prev || next) && (
+    <nav class="umccr-pager" aria-label="Previous and next pages">
+      {prev && (
+        <a href={prev.href} class="umccr-pager__link umccr-pager__link--prev" rel="prev">
+          <span class="umccr-pager__direction">Previous</span>
+          <span class="umccr-pager__title">{prev.label}</span>
+        </a>
+      )}
+      {next && (
+        <a href={next.href} class="umccr-pager__link umccr-pager__link--next" rel="next">
+          <span class="umccr-pager__direction">Next</span>
+          <span class="umccr-pager__title">{next.label}</span>
+        </a>
+      )}
+    </nav>
+  )
+}

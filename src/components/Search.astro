@@ -1,0 +1,53 @@
+---
+// Search, as today's header has it: a box ("/" or ⌘K / Ctrl+K), and below it the matching pages, each with a few
+// words around the match and its best sections. Pagefind finds them, in the index Starlight builds with the site
+// (src/scripts/search.ts). Above them, a row that asks the docs the question in the chat panel; below, one that
+// searches every site there. Below tablet width the box is an icon that opens it across the header.
+import Icon from './Icon.astro';
+---
+
+<umccr-search class="umccr-search">
+  <button type="button" class="umccr-header__button umccr-search__open" aria-label="Search this site" title="Search this site" data-umccr-search-open>
+    <Icon name="search" />
+  </button>
+  <div class="umccr-search__panel">
+    <div class="umccr-search__form" role="search">
+      <Icon name="search" class="umccr-search__icon" />
+      <input
+        class="umccr-search__input"
+        type="search"
+        placeholder="Search this site"
+        aria-label="Search this site"
+        autocomplete="off"
+        autocapitalize="off"
+        spellcheck="false"
+        role="combobox"
+        aria-expanded="false"
+        aria-controls="umccr-search-ask-row umccr-search-results umccr-search-all-row"
+        aria-autocomplete="list"
+        data-umccr-search-input
+      />
+      <kbd class="umccr-search__key" aria-hidden="true">/</kbd>
+      <button type="button" class="umccr-search__close" aria-label="Close search" data-umccr-search-close>
+        <Icon name="close" />
+      </button>
+    </div>
+    <div class="umccr-search__output" hidden data-umccr-search-output>
+      <div class="umccr-search__chat" id="umccr-search-ask-row" role="listbox" aria-label="Ask the docs" hidden>
+        <a class="umccr-search__ask" id="umccr-search-ask" href="#umccr-chat" role="option" data-umccr-search-ask></a>
+      </div>
+      <p class="umccr-search__meta" data-umccr-search-meta></p>
+      <ol class="umccr-search__results" id="umccr-search-results" role="listbox" aria-label="Search results" data-umccr-search-results></ol>
+      <div class="umccr-search__chat" id="umccr-search-all-row" role="listbox" aria-label="Every site" hidden>
+        <a class="umccr-search__all" id="umccr-search-all" href="#umccr-chat" role="option" data-umccr-search-all></a>
+      </div>
+      <p class="umccr-search__keys" aria-hidden="true">
+        <kbd>↑</kbd><kbd>↓</kbd><span>navigate</span><kbd>↵</kbd><span>open</span><kbd>esc</kbd><span>close</span>
+      </p>
+    </div>
+  </div>
+</umccr-search>
+
+<script>
+  import '../scripts/search.ts';
+</script>

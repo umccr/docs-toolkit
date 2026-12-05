@@ -30,10 +30,9 @@ jobs:
         env:
           TAG: ${{ github.ref_name }}
         run: |
-          read_version='import tomllib; print(tomllib.load(open("pyproject.toml", "rb"))["project"]["version"])'
-          version="$(python3 -c "$read_version")"
+          version="$(node -p 'require("./package.json").version')"
           if [[ "$TAG" != "v$version" ]]; then
-            echo "::error::Tag $TAG does not match the package version in pyproject.toml, $version"
+            echo "::error::Tag $TAG does not match the package version in package.json, $version"
             exit 1
           fi
           awk -v heading="## $TAG" '$0 == heading { found = 1; next } found && /^## / { exit } found' CHANGELOG.md \

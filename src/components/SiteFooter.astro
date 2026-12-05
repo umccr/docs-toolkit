@@ -1,0 +1,43 @@
+---
+// The footer: where the page came from and when it was built, so a reader can tell how fresh it is
+// (theme/partials/copyright.html in v0.3). The platform's own site links its release notes too.
+import site from 'virtual:umccr/site';
+
+const { source, sourceUrl, commit, built } = site.provenance;
+---
+
+<footer class="umccr-footer">
+  <div class="umccr-provenance">
+    {
+      source && (
+        <>
+          Source: {sourceUrl ? <a href={sourceUrl}>{source}</a> : source}
+        </>
+      )
+    }
+    {
+      commit && (
+        <>
+          {' · commit '}
+          {sourceUrl ? (
+            <a href={`${sourceUrl}/commit/${commit}`}>
+              <code>{commit}</code>
+            </a>
+          ) : (
+            <code>{commit}</code>
+          )}
+        </>
+      )
+    }
+    {built && ` · built ${built}`}
+    {' · '}
+    <a href="/platform/">All UMCCR documentation</a>
+  </div>
+  {
+    site.slug === 'platform' && (
+      <nav class="umccr-footer__links" aria-label="Platform">
+        <a href="/platform/changelog/">Release notes</a>
+      </nav>
+    )
+  }
+</footer>

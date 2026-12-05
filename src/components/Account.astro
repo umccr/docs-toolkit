@@ -1,0 +1,26 @@
+---
+// The account menu, last in the header: the reader's initials, and a menu with their name and email, a link to every
+// site and sign-out (src/scripts/account.ts). Before the script runs, or with no sign-in it can read, it shows "?".
+---
+
+<umccr-account class="umccr-account">
+  <button
+    type="button"
+    class="umccr-account__button"
+    aria-haspopup="true"
+    aria-expanded="false"
+    aria-controls="umccr-account-menu"
+    aria-label="Account"
+    data-account-button
+  >
+    ?
+  </button>
+  <div class="umccr-account__menu" id="umccr-account-menu" hidden data-account-menu>
+    <a href="/platform/">All UMCCR documentation</a>
+    <a href="/_auth/signout">Sign out</a>
+  </div>
+</umccr-account>
+
+<script>
+  import '../scripts/account.ts';
+</script>

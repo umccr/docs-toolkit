@@ -1,0 +1,826 @@
+/*
+ * The page's frame, as today's theme lays it out (umccr.css in v0.3, on Material for MkDocs): the header, the
+ * navigation and "On this page" at the edges, each ruled off, the page between them at a readable width, and the
+ * footer. Sizes are in rem from Material's 20px root, so they read as umccr.css's did.
+ *
+ * Widths: the navigation is a drawer below 76.25em, and "On this page" moves into it below 60em; the header leaves
+ * the site's name out below 45em.
+ */
+
+html {
+  font-size: 125%;
+  -webkit-text-size-adjust: none;
+  text-size-adjust: none;
+}
+
+@media (min-width: 100em) {
+  html {
+    font-size: 137.5%;
+  }
+}
+
+@media (min-width: 125em) {
+  html {
+    font-size: 150%;
+  }
+}
+
+/* Headings a link went to stop below the header, as Material's did. */
+:root {
+  scroll-padding-top: 3.4rem;
+}
+
+body {
+  background-color: var(--umccr-bg);
+  color: var(--umccr-fg-body);
+  font-family: var(--umccr-font);
+  font-size: 0.5rem;
+  font-feature-settings: 'kern', 'liga';
+  line-height: normal;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+kbd,
+code,
+pre {
+  font-family: var(--umccr-font-mono);
+}
+
+.umccr-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* ---------------------------------------------------------------------------------------------------------------- *
+ * Header: the logo and "UMCCR Docs", the site's name, then search, the colour scheme and the repository. */
+
+.umccr-header {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  border-bottom: 1px solid var(--umccr-border);
+  background-color: var(--umccr-bg);
+  color: var(--umccr-fg);
+}
+
+.umccr-header__inner {
+  display: flex;
+  align-items: center;
+  height: 2.5rem;
+  padding: 0 0.6rem;
+}
+
+.umccr-logo {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.2rem 0 0.2rem 0.2rem;
+  padding: 0.3rem 0;
+}
+
+.umccr-logo img {
+  display: block;
+  width: auto;
+  height: 1.5rem;
+}
+
+.umccr-brand {
+  color: var(--umccr-fg);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.umccr-header__site {
+  position: relative;
+  min-width: 0;
+  margin-left: 0.7rem;
+  overflow: hidden;
+  color: var(--umccr-fg-muted);
+  font-size: 0.65rem;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (min-width: 76.25em) {
+  .umccr-header__site {
+    padding-left: 0.7rem;
+  }
+
+  .umccr-header__site::before {
+    position: absolute;
+    top: 0.1rem;
+    bottom: 0.1rem;
+    left: 0;
+    width: 1px;
+    background-color: var(--umccr-border);
+    content: '';
+  }
+}
+
+@media (max-width: 44.984375em) {
+  .umccr-header__site {
+    display: none;
+  }
+}
+
+.umccr-header__end {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  margin-left: auto;
+}
+
+.umccr-header__button {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  margin: 0.2rem;
+  padding: 0.4rem;
+  border: 0;
+  background: none;
+  color: var(--umccr-fg-muted);
+  cursor: pointer;
+}
+
+.umccr-header__button:hover {
+  color: var(--umccr-fg);
+}
+
+.umccr-header__button svg {
+  display: block;
+  width: 0.9rem;
+  height: 0.9rem;
+}
+
+.umccr-header__menu {
+  margin-right: 0.2rem;
+}
+
+@media (min-width: 76.25em) {
+  .umccr-header__menu {
+    display: none;
+  }
+}
+
+/* The colour scheme toggle shows the scheme the page is in. */
+:root[data-theme='dark'] .umccr-theme-toggle__light,
+:root:not([data-theme='dark']) .umccr-theme-toggle__dark {
+  display: none;
+}
+
+/* The repository, as a button. */
+.umccr-source {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  max-width: 12rem;
+  height: 1.5rem;
+  margin-left: 0.4rem;
+  padding: 0 0.55rem;
+  border: 1px solid var(--umccr-border);
+  border-radius: 0.35rem;
+  color: var(--umccr-fg-body);
+  font-family: var(--umccr-font-mono);
+  font-size: 0.58rem;
+  white-space: nowrap;
+}
+
+.umccr-source:hover {
+  border-color: var(--umccr-border-strong);
+  background-color: var(--umccr-bg-subtle);
+}
+
+.umccr-source__icon {
+  flex-shrink: 0;
+  width: 0.8rem;
+  height: 0.8rem;
+}
+
+.umccr-source__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 59.984375em) {
+  .umccr-source {
+    display: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------------------------------------------- *
+ * Layout: the navigation, the page and "On this page", the rules between them running the page's full height. */
+
+.umccr-main {
+  display: flex;
+  flex-grow: 1;
+  width: 100%;
+  max-width: 80rem;
+  margin: 0 auto;
+}
+
+.umccr-main__frame {
+  flex-grow: 1;
+  min-width: 0;
+}
+
+.umccr-columns {
+  display: flex;
+  min-height: 100%;
+}
+
+.umccr-columns__page {
+  flex-grow: 1;
+  min-width: 0;
+}
+
+/* The page's padding is on its parts: Starlight's frame sets <main>'s own. */
+.umccr-columns__page > main {
+  max-width: 44rem;
+  margin: 0 auto;
+}
+
+.umccr-columns__page > main > .umccr-panel {
+  padding: 0 0.8rem;
+}
+
+.umccr-columns__page > main > .umccr-panel:last-child {
+  padding-bottom: 1.2rem;
+}
+
+@media (min-width: 76.25em) {
+  .umccr-columns__page > main > .umccr-panel {
+    padding-right: 2.4rem;
+    padding-left: 2.4rem;
+  }
+}
+
+.umccr-toc-column {
+  display: none;
+  flex-shrink: 0;
+  width: 12.1rem;
+  border-left: 1px solid var(--umccr-border);
+}
+
+@media (min-width: 60em) {
+  .umccr-toc-column {
+    display: block;
+  }
+}
+
+.umccr-toc-column__scroll {
+  position: sticky;
+  top: var(--umccr-header-height);
+  max-height: calc(100vh - var(--umccr-header-height));
+  padding: 1.2rem 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+/* ---------------------------------------------------------------------------------------------------------------- *
+ * Navigation. On a desktop: pages, then sections as small capitals over their pages, each section's pages on a rule.
+ * Below that, the drawer, as Material draws it: rows across the drawer, and each open section a panel over it. */
+
+.umccr-nav__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.umccr-nav__row {
+  display: flex;
+  align-items: center;
+}
+
+.umccr-nav__link {
+  display: flex;
+  flex-grow: 1;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+  color: var(--umccr-fg-body);
+  cursor: pointer;
+}
+
+summary.umccr-nav__link,
+.umccr-nav__toc > summary {
+  list-style: none;
+}
+
+summary.umccr-nav__link::-webkit-details-marker,
+.umccr-nav__toc > summary::-webkit-details-marker {
+  display: none;
+}
+
+.umccr-nav__chevron {
+  flex-shrink: 0;
+  margin-left: auto;
+  color: var(--umccr-fg-subtle);
+}
+
+.umccr-nav__back,
+.umccr-nav__toc {
+  display: none;
+}
+
+@media (min-width: 76.25em) {
+  .umccr-sidebar {
+    display: block;
+    position: static;
+    flex-shrink: 0;
+    width: 12.5rem;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    border: 0;
+    border-right: 1px solid var(--umccr-border);
+    background: none;
+    color: inherit;
+  }
+
+  /* A page with `hide: [navigation]`: in the drawer only. */
+  .umccr-main--no-navigation > .umccr-sidebar {
+    display: none;
+  }
+
+  .umccr-sidebar__scroll {
+    position: sticky;
+    top: var(--umccr-header-height);
+    max-height: calc(100vh - var(--umccr-header-height));
+    padding: 1.2rem 0.2rem;
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+
+  .umccr-drawer__title,
+  .umccr-drawer__source {
+    display: none;
+  }
+
+  .umccr-nav__list--level-0 {
+    padding: 0 0.4rem 0 0.6rem;
+    font-size: 0.65rem;
+    line-height: 1.3;
+  }
+
+  .umccr-nav__link {
+    margin: 0.1rem 0.4rem 0 0;
+    padding: 0.3rem 0.5rem;
+    border-radius: 0.3rem;
+  }
+
+  .umccr-nav__link:hover,
+  .umccr-nav__link:focus-visible {
+    background-color: var(--umccr-bg-muted);
+    color: var(--umccr-fg);
+  }
+
+  .umccr-nav__chevron {
+    width: 0.8rem;
+    height: 0.8rem;
+    transition: transform 0.25s;
+  }
+
+  details[open] > summary > .umccr-nav__chevron {
+    transform: rotate(90deg);
+  }
+
+  /* A section at the top: small capitals over its pages. */
+  .umccr-nav__list--level-0 > .umccr-nav__item--section > details > .umccr-nav__section {
+    margin-top: 0.9rem;
+    color: var(--umccr-fg);
+    font-size: 0.55rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .umccr-nav__list--level-0 > .umccr-nav__item--section > details > .umccr-nav__section:hover {
+    background-color: transparent;
+  }
+
+  /* A section's pages, on a rule. */
+  .umccr-nav__item--section > details > .umccr-nav__list {
+    margin: 0.2rem 0 0.2rem 0.45rem;
+    padding: 0 0 0 0.6rem;
+    border-left: 1px solid var(--umccr-border);
+    font-size: 0.7rem;
+  }
+
+  .umccr-nav__item--section > details > .umccr-nav__list .umccr-nav__link {
+    margin-left: -1px;
+    padding-left: 0.6rem;
+    border-left: 2px solid transparent;
+    border-radius: 0 0.3rem 0.3rem 0;
+  }
+
+  .umccr-nav__link--active,
+  .umccr-nav__link--active:hover {
+    background-color: var(--umccr-accent-bg);
+    color: var(--umccr-accent-strong);
+    font-weight: 500;
+  }
+
+  .umccr-nav__item--section > details > .umccr-nav__list .umccr-nav__link--active {
+    border-left-color: var(--umccr-accent);
+  }
+}
+
+@media (max-width: 76.234375em) {
+  .umccr-sidebar:popover-open {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: 12.1rem;
+    max-width: 85vw;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    overflow-y: auto;
+    border: 0;
+    background-color: var(--umccr-bg);
+    box-shadow: var(--umccr-shadow);
+    color: var(--umccr-fg-body);
+    font-size: 0.8rem;
+    line-height: 1.2rem;
+  }
+
+  .umccr-sidebar::backdrop {
+    background-color: var(--umccr-overlay);
+  }
+
+  /* The drawer's header: the logo, and the site's name under it, in the accent colour. */
+  .umccr-drawer__title {
+    display: block;
+    position: relative;
+    height: 5.6rem;
+    padding: 3rem 0.8rem 0.2rem;
+    overflow: hidden;
+    background-color: var(--umccr-accent);
+    color: var(--umccr-bg);
+    font-weight: 700;
+    line-height: 2.4rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .umccr-drawer__logo {
+    position: absolute;
+    top: 0.8rem;
+    left: 0.8rem;
+  }
+
+  .umccr-drawer__logo img {
+    display: block;
+    width: 2.4rem;
+    height: 2.4rem;
+  }
+
+  .umccr-drawer__source {
+    padding: 0 0.2rem;
+    background-color: var(--umccr-accent-strong);
+  }
+
+  .umccr-drawer__source .umccr-source {
+    display: inline-flex;
+    max-width: 100%;
+    margin: 0;
+    border-color: var(--umccr-border);
+    color: var(--umccr-bg);
+  }
+
+  .umccr-drawer__source .umccr-source:hover {
+    background-color: transparent;
+  }
+
+  /* Rows across the drawer, a rule between each. */
+  .umccr-nav__item + .umccr-nav__item {
+    border-top: 1px solid var(--umccr-border);
+  }
+
+  .umccr-nav__link {
+    padding: 0.6rem 0.8rem;
+  }
+
+  .umccr-nav__link:hover {
+    color: var(--umccr-accent);
+  }
+
+  .umccr-nav__link--active {
+    color: var(--umccr-accent);
+  }
+
+  .umccr-nav__chevron {
+    width: 1.2rem;
+    height: 1.2rem;
+    margin-right: -0.2rem;
+    color: inherit;
+  }
+
+  /* An open section, or "On this page", is a panel over the drawer, its title a way back. */
+  .umccr-nav__item--section > details[open],
+  .umccr-nav__toc[open] {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 1;
+    width: min(12.1rem, 85vw);
+    overflow-y: auto;
+    background-color: var(--umccr-bg);
+  }
+
+  details[open] > .umccr-nav__panel-title {
+    display: block;
+    position: relative;
+    height: 5.6rem;
+    padding: 3rem 0.8rem 0.2rem;
+    overflow: hidden;
+    background-color: var(--umccr-border);
+    color: var(--umccr-fg-muted);
+    font-weight: 700;
+    line-height: 2.4rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  details[open] > .umccr-nav__panel-title > .umccr-nav__back {
+    display: block;
+    position: absolute;
+    top: 0.6rem;
+    left: 0.6rem;
+    width: 1.2rem;
+    height: 1.2rem;
+  }
+
+  details[open] > .umccr-nav__panel-title > .umccr-nav__chevron {
+    display: none;
+  }
+
+  /* "On this page", on a phone: a button beside the current page's link. */
+  .umccr-nav__toc {
+    display: block;
+    flex-shrink: 0;
+  }
+
+  .umccr-nav__toc-icon {
+    width: 1.2rem;
+    height: 1.2rem;
+    color: var(--umccr-accent);
+  }
+
+  .umccr-nav__toc:not([open]) > summary {
+    display: flex;
+    padding: 0.6rem 0.6rem 0.6rem 0.2rem;
+    cursor: pointer;
+  }
+
+  .umccr-nav__toc:not([open]) > summary > :not(.umccr-nav__toc-icon),
+  .umccr-nav__toc[open] > summary > .umccr-nav__toc-icon {
+    display: none;
+  }
+
+  .umccr-nav__toc .umccr-toc__list {
+    margin: 0;
+    border-left: 0;
+    font-size: 0.8rem;
+    line-height: 1.2rem;
+  }
+
+  .umccr-nav__toc .umccr-toc__list > li + li {
+    border-top: 1px solid var(--umccr-border);
+  }
+
+  .umccr-nav__toc .umccr-toc__link {
+    margin: 0;
+    padding: 0.6rem 0.8rem;
+    border: 0;
+    color: var(--umccr-fg-body);
+  }
+
+  .umccr-nav__toc .umccr-toc__list .umccr-toc__list .umccr-toc__link {
+    padding-left: 1.4rem;
+  }
+
+  .umccr-nav__toc .umccr-toc__link.is-active {
+    color: var(--umccr-accent);
+  }
+}
+
+@media (min-width: 60em) {
+  .umccr-nav__toc {
+    display: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------------------------------------------- *
+ * "On this page" */
+
+.umccr-toc__title {
+  margin: 0;
+  padding: 0 0.6rem;
+  color: var(--umccr-fg);
+  font-size: 0.55rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.umccr-toc__list {
+  margin: 0.5rem 0.6rem 0;
+  padding: 0;
+  border-left: 1px solid var(--umccr-border);
+  font-size: 0.6rem;
+  line-height: 1.3;
+  list-style: none;
+}
+
+.umccr-toc__list .umccr-toc__list {
+  margin: 0;
+  border-left: 0;
+}
+
+.umccr-toc__link {
+  display: block;
+  margin: 0 0 0 -1px;
+  padding: 0.25rem 0.6rem 0.25rem 0.75rem;
+  border-left: 2px solid transparent;
+  color: var(--umccr-fg-muted);
+}
+
+.umccr-toc__list .umccr-toc__list .umccr-toc__list .umccr-toc__link {
+  padding-left: 1.4rem;
+}
+
+.umccr-toc__link:hover {
+  color: var(--umccr-fg);
+}
+
+.umccr-toc__link.is-active {
+  border-left-color: var(--umccr-accent);
+  color: var(--umccr-accent-strong);
+}
+
+/* ---------------------------------------------------------------------------------------------------------------- *
+ * Breadcrumbs (src/components/PageTitle.astro) */
+
+.umccr-path {
+  padding-top: 1.4rem;
+  overflow-x: auto;
+  font-size: 0.6rem;
+}
+
+.umccr-path__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.umccr-path__item {
+  display: flex;
+  gap: 0.35rem;
+  color: var(--umccr-fg-muted);
+}
+
+.umccr-path__item + .umccr-path__item::before {
+  color: var(--umccr-fg-subtle);
+  content: '/';
+}
+
+.umccr-path__item a:hover {
+  color: var(--umccr-fg);
+}
+
+.umccr-path__item:last-child {
+  color: var(--umccr-fg);
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------------------------------------------------------- *
+ * Previous and next pages (src/components/Pagination.astro) */
+
+.umccr-pager {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+  margin-top: 3rem;
+  padding-top: 1.6rem;
+  border-top: 1px solid var(--umccr-border);
+  font-size: 0.75rem;
+  line-height: 1.7;
+}
+
+.umccr-pager__link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--umccr-border);
+  border-radius: 0.5rem;
+  color: var(--umccr-fg);
+}
+
+.umccr-pager__link:hover,
+.umccr-pager__link:focus-visible {
+  border-color: var(--umccr-accent-border);
+  background-color: var(--umccr-bg-subtle);
+}
+
+.umccr-pager__link--next {
+  grid-column: 2;
+  align-items: flex-end;
+  text-align: right;
+}
+
+.umccr-pager__direction {
+  color: var(--umccr-fg-muted);
+  font-size: 0.55rem;
+}
+
+.umccr-pager__link--prev .umccr-pager__direction::before {
+  margin-right: 0.3rem;
+  content: '‹';
+}
+
+.umccr-pager__link--next .umccr-pager__direction::after {
+  margin-left: 0.3rem;
+  content: '›';
+}
+
+.umccr-pager__title {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------------------------------------------------------- *
+ * Footer: where the page came from (src/components/SiteFooter.astro) */
+
+.umccr-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem 1.2rem;
+  padding: 1rem 1.2rem 3.6rem;
+  border-top: 1px solid var(--umccr-border);
+  color: var(--umccr-fg-muted);
+  font-size: 0.55rem;
+  line-height: 1.7;
+}
+
+.umccr-footer:has(.umccr-footer__links) {
+  justify-content: space-between;
+}
+
+@media (min-width: 45em) {
+  .umccr-footer {
+    padding: 1rem 10rem;
+  }
+}
+
+.umccr-provenance {
+  font-family: var(--umccr-font-mono);
+}
+
+.umccr-provenance code {
+  font-size: inherit;
+}
+
+.umccr-provenance a,
+.umccr-footer__links a {
+  text-decoration: underline;
+  text-decoration-color: var(--umccr-border-strong);
+  text-underline-offset: 2px;
+}
+
+.umccr-footer__links a {
+  text-decoration: none;
+}
+
+.umccr-provenance a:hover,
+.umccr-footer__links a:hover {
+  color: var(--umccr-fg);
+}
+
+.umccr-footer__links {
+  display: flex;
+  gap: 1rem;
+}

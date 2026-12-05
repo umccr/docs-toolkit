@@ -2,18 +2,18 @@
 
 Use headings, lists and tables as usual.
 
-| Element    | Rendered by          |
-| ---------- | -------------------- |
-| Admonition | `admonition`         |
-| Tabs       | `pymdownx.tabbed`    |
-| Highlight  | `pymdownx.mark`      |
+| Element   | Written as                       |
+| --------- | -------------------------------- |
+| Callout   | `:::note`, the text, then `:::`  |
+| Keys      | `<kbd>Ctrl</kbd>+<kbd>K</kbd>`   |
+| Highlight | `<mark>text</mark>`              |
 
-=== "First tab"
+## First section
 
-    Tabbed content.
+A heading for each part, where MkDocs had a tab.
 
-=== "Second tab"
+## Second section
 
-    More tabbed content, with ==highlighted text==.
+More content, with <mark>highlighted text</mark>.
 
 See [Getting started](getting-started.md#checklist).

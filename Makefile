@@ -1,62 +1,59 @@
-# Shortcuts for this repository: the toolkit and its tools in a virtualenv (.venv), and Node.js for the theme script's
-# tests. Run `make install` once, then `make check`, `make test` and `make sites` before pushing; CI runs the same.
+# Shortcuts for this repository: the toolkit in TypeScript, on Node.js with pnpm through corepack
+# (docs/astro-starlight.md). Run `make install` once, then `make check`, `make test` and `make sites` before pushing;
+# CI runs the same.
 
-PYTHON ?= python3.12
-VENV ?= .venv
 NODE ?= node
+PNPM ?= corepack pnpm
 
-BIN := $(VENV)/bin
+# The sites the toolkit builds in CI: the basic example, the showcase, the example vault, and these pages.
+SITES := examples/basic-site/docs-site.yml examples/showcase/docs-site.yml examples/obsidian-vault/docs-site.yml \
+  docs-site.yml
 
-# Recipes call the virtualenv's tools by path: make 3.81, as macOS ships it, runs a simple command without a shell and
-# looks it up on its own PATH, ignoring this one. The export still reaches child processes, so pre-commit's hooks find
-# ruff and the toolkit.
-export PATH := $(abspath $(BIN)):$(PATH)
+# The site `make preview` serves and `make compare` compares.
+SITE ?= examples/showcase
 
-EXAMPLES := examples/basic-site/mkdocs.yml examples/obsidian-vault/mkdocs.yml
+.PHONY: install check test sites preview compare clean
 
-# The site `make serve` previews.
-CONFIG ?= examples/basic-site/mkdocs.yml
-
-.PHONY: install check fix test sites serve clean
-
-# A virtualenv with the hash-pinned engine, the dev tools and the toolkit (editable), and the git hook that runs the
-# pre-commit hooks on each commit, with their environments, so a first commit has nothing to download.
+# The dependencies from the lockfile, and the git hook that runs the pre-commit hooks on each commit, with their
+# environments, so a first commit has nothing to download.
 install:
-	@test -x $(BIN)/python || $(PYTHON) -m venv $(VENV)
-	@$(BIN)/pip install --quiet --require-hashes --no-deps -r requirements/build.txt
-	@$(BIN)/pip install --quiet --require-hashes -r requirements/dev.txt
-	@$(BIN)/pip install --quiet --no-deps -e .
+	@$(PNPM) install --frozen-lockfile
 	@pre-commit install --install-hooks
 
-# Lint and formatting, then the pre-commit hooks: secrets, and the workflows (actionlint, zizmor).
+# The dependency audit, the types (tsc and astro check), then the pre-commit hooks: secrets, and the workflows
+# (actionlint, zizmor).
 check:
-	@$(BIN)/ruff check .
-	@$(BIN)/ruff format --check .
+	@$(PNPM) audit
+	@$(PNPM) typecheck
 	@pre-commit run --all-files
 
-fix:
-	@$(BIN)/ruff check --fix .
-	@$(BIN)/ruff format .
-
-# pytest, with strict builds of the examples; then the theme script's tests, with Node's own test runner.
+# Vitest.
 test:
-	@$(BIN)/pytest
-	@$(NODE) --test tests/js/*.test.mjs
+	@$(PNPM) test
 
-# Strict builds and pre-publish checks of the examples, as CI runs them, each into build/sites/<example>.
+# Each site checked, built into build/sites/<site>, verified as the site pipeline verifies it before publishing, and
+# exported for OrcaSonar into build/kb/<site>, as CI does.
 sites:
-	@for config in $(EXAMPLES); do \
-	  site="build/sites/$$(basename "$$(dirname "$$config")")"; \
-	  $(BIN)/umccr-docs check --config "$$config" && \
-	  $(BIN)/umccr-docs build --config "$$config" --site-dir "$$site" && \
-	  $(BIN)/umccr-docs verify-site "$$site" || exit 1; \
+	@for config in $(SITES); do \
+	  folder="$$(dirname "$$config")"; [ "$$folder" = . ] && folder=docs-toolkit; \
+	  name="$$(basename "$$folder")"; \
+	  $(PNPM) umccr-docs check --config "$$config" && \
+	  $(PNPM) umccr-docs build --config "$$config" --site-dir "build/sites/$$name" && \
+	  $(PNPM) umccr-docs verify-site "build/sites/$$name" && \
+	  $(PNPM) umccr-docs export-kb --config "$$config" --out "build/kb/$$name" || exit 1; \
 	done
 
-# Preview an example on http://127.0.0.1:8000, rebuilt as it changes; the vault with
-# `make serve CONFIG=examples/obsidian-vault/mkdocs.yml`.
-serve:
-	@$(BIN)/umccr-docs serve --config $(CONFIG)
+# The showcase on http://localhost:4321/example-showcase/, staged again as its files change; another site with
+# `make preview SITE=examples/basic-site`.
+preview:
+	@$(PNPM) umccr-docs serve --config $(SITE)/docs-site.yml
 
-# Build output only; the virtualenv stays.
+# The showcase built with v0.3 and with this toolkit, every page side by side at phone, tablet and desktop widths in
+# both colour schemes, in build/compare/index.html. Needs Chrome, and v0.3 installed in the v0.3 worktree beside this
+# one (`make install` there), or UMCCR_DOCS_V03 naming its umccr-docs.
+compare:
+	@$(NODE) scripts/dev/compare-look.ts --site $(SITE)
+
+# Build output and the last staged site; node_modules stays.
 clean:
-	@rm -rf build dist .umccr-docs examples/*/.umccr-docs
+	@rm -rf build dist site .astro src/content/docs src/content/files src/data/site.json

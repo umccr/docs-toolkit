@@ -54,7 +54,7 @@ def greet(name: str) -> str:
 Plain text has no header.
 ```
 
-Inline `code`, a key combination, ++ctrl+k++, and ==highlighted text==.
+Inline `code`, a key combination, <kbd>Ctrl</kbd>+<kbd>K</kbd>, and <mark>highlighted text</mark>.
 
 A bare URL is a link, as on GitHub: https://docs.umccr.org/platform/.
 
@@ -101,8 +101,9 @@ Tasks:
 - [x] A finished task
 - [ ] An open task
 
-Term
-:   Its definition.
+A term and its definition, as a list:
+
+- **Term**: its definition.
 
 > A quotation in the text.
 

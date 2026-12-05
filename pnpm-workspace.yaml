@@ -1,0 +1,16 @@
+# pnpm's settings for this repository, which is one package rather than a workspace of several.
+
+# A release must be a week old (in minutes) before pnpm installs it, so that a compromised release is likely to be
+# found and pulled first. For an urgent fix, list the package under minimumReleaseAgeExclude, and remove it after.
+minimumReleaseAge: 10080
+
+# No dependency runs an install script, and none has one now. A new dependency that has one stops the install until it
+# is listed under allowBuilds: false when the package works without its script, and true only when it cannot.
+strictDepBuilds: true
+allowBuilds: {}
+
+# Mermaid 11, which draws diagrams as today's theme does (Mermaid 12 changes their look), asks for KaTeX 0.16, which
+# has a known flaw (GHSA-238p-pmpm-9mq7) fixed in 0.18.2. Mermaid uses KaTeX only for maths in a diagram's labels,
+# through renderToString, which 0.18 keeps. Remove this when Mermaid 11 asks for a fixed KaTeX, or the theme moves to 12.
+overrides:
+  mermaid>katex: 0.18.10
