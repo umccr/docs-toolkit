@@ -5,9 +5,10 @@
 vault, into a site with Astro and Starlight, drawn by the UMCCR theme's own components, and refuses anything that could
 run code on the origin all the sites share.
 
-> **Status, 2026-12-04:** `main` is toolkit `v1.0.0`, in TypeScript, which goes out as `v1.0.0-rc.1` first
-> ([Moving to Astro and Starlight](docs/astro-starlight.md)). The sites build with `v0.3.x`, the Python toolkit on
-> MkDocs, from the `v0.3` branch, until each moves to `v1.0.0` with a `docs-site.yml`.
+> **Status, 2026-12-05:** `main` is toolkit `v1.0.0`, in TypeScript, and `v1.0.0-rc.1` is its release candidate, a
+> pre-release ([Moving to Astro and Starlight](docs/astro-starlight.md)). The sites build with `v0.3.3`, the Python
+> toolkit on MkDocs, until each moves to the candidate with a `docs-site.yml`; `v0.3.x` fixes come from the `v0.3`
+> branch.
 
 ## Install
 

@@ -8,12 +8,14 @@ Releases up to `v0.3.1` were tagged in [umccr/docs-platform](https://github.com/
 are in its [changelog](https://github.com/umccr/docs-platform/blob/main/docs/site/changelog.md). This repository has
 the same history, and the tags from `v0.2.0` on the same files.
 
-## Unreleased
+## v1.0.0-rc.1
 
-`v1.0.0`: the toolkit in TypeScript, building every site with Astro and Starlight in the look it has today
-([Moving to Astro and Starlight](docs/astro-starlight.md)). A site moves to it with a `docs-site.yml` in place of its
-`mkdocs.yml`, and docs-platform installs it with pnpm rather than pip. Every page keeps its URL. It goes out as
-`v1.0.0-rc.1` first, a pre-release no site builds with unless pinned to it.
+The release candidate for `v1.0.0`: the toolkit in TypeScript, building every site with Astro and Starlight in the
+look it has today
+([Moving to Astro and Starlight](https://github.com/umccr/docs-toolkit/blob/v1.0.0-rc.1/docs/astro-starlight.md)). A
+site moves to it with a `docs-site.yml` in place of its `mkdocs.yml`, and docs-platform installs it with pnpm rather
+than pip. Every page keeps its URL. It is a pre-release: a site builds with it only once docs-platform's registry pins
+it, and `v0.3.3` stays the latest release.
 
 What changes for a site:
 

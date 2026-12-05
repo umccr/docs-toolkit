@@ -132,7 +132,8 @@ flowchart TD
 | `v0.2.0`, `v0.2.1` | 2026-10-28 | carried over from docs-platform; `v0.2.1`'s package still reads `0.2.0` |
 | `v0.3.0`, `v0.3.1` | 2026-11-04 | carried over from docs-platform |
 | `v0.3.2` | 2026-11-18 | the first from here, with a GitHub release |
-| `v0.3.3` | 2026-12-04 | a security fix; on 2026-12-04 the latest release |
+| `v0.3.3` | 2026-12-04 | a security fix; on 2026-12-05 the latest release |
+| `v1.0.0-rc.1` | 2026-12-05 | the release candidate for `v1.0.0`, a pre-release: only sites pinned to it |
 
 Each carried-over tag holds exactly what `toolkit/` held at that tag in docs-platform, so sites can roll back to it.
 The tags so far are annotated; none is signed.
