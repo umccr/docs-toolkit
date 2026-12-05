@@ -7,13 +7,13 @@ Node.js instead of Python. Sites keep their Markdown, their URLs and their look;
 [ADR-0003](https://github.com/umccr/docs-platform/blob/main/docs/design/adr/0003-build-engine.md) in docs-platform
 records the decision.
 
-Status on 2026-12-04: Step 1 is done on the `feat/astro-starlight` branch, which is TypeScript only, save the
+Status on 2026-12-05: Step 1 is done. It merged into `main`, which is TypeScript only, and `v1.0.0-rc.1` is its
 release candidate. Every command works, for Markdown sites and Obsidian vaults, and sites look as they do today: the
 theme's components draw every part of the page, the chat panel included ([The theme](#the-theme)). The three live
 sites build with it, each page at its URL, once one link to a heading in `/management-knowledgebase/` is fixed: `v0.3`
 never checked that site's anchors. `export-kb` writes the same documents as `v0.3.3`, save the knowledgebase's
 properties cards, which are now HTML, and one title `v0.3` left with a backslash in it. Sites build with
-`v0.3.x` until Step 2 moves them; that toolkit stays on `main` until this branch merges, then on the `v0.3` branch.
+`v0.3.3` until Step 2 moves them; `v0.3.x` fixes come from the `v0.3` branch.
 
 ## Why
 
@@ -149,8 +149,8 @@ docs-toolkit/
 └── docs/, docs-site.yml    these pages, and their settings
 ```
 
-The Python toolkit is gone from this branch (2026-12-03). `v0.3` keeps it: a `v0.3` worktree beside this one holds
-it, and `make compare` builds with it.
+The Python toolkit is gone from `main`. The `v0.3` branch keeps it, and `make compare` builds with it from a `v0.3`
+worktree beside this one, or the `umccr-docs` that `UMCCR_DOCS_V03` names.
 
 ## The theme
 
@@ -265,8 +265,8 @@ On docs-platform's `feat/toolkit-v1` branch, 2026-12-04:
 
 ### Step 1: build the new toolkit, December to January
 
-- [x] Branch `v0.3` from `v0.3.2`, for fixes the live sites need in the meantime; it moves to `v0.3.3`, and onto
-  GitHub, before this branch merges.
+- [x] Branch `v0.3` from `v0.3.2`, for fixes the live sites need in the meantime; it moved to `v0.3.3`, and onto
+  GitHub, before Step 1 merged.
 - [x] The Astro and Starlight project: pnpm, TypeScript and Vitest.
 - [x] The scan for code in pages, ported with its tests, and run by Astro on every page.
 - [x] Starlight's front matter that adds markup or links, refused by the content schema.
@@ -286,9 +286,9 @@ On docs-platform's `feat/toolkit-v1` branch, 2026-12-04:
 - [x] `verify-site`, `export-kb` and `publish`, compared with `v0.3.3` on the live sites' sources.
 - [x] CI: the audit, the types, tests, and `check`, `build`, `verify-site` and `export-kb` of the examples and these
   pages; the live sites compared locally. A linter is still to come.
-- [x] The Python removed from this branch, with `requirements/`, the `mkdocs.yml` files and Python's CI (2026-12-03).
+- [x] The Python removed from `main`, with `requirements/`, the `mkdocs.yml` files and Python's CI (2026-12-03).
 - [x] These pages rewritten for `v1.0.0`.
-- [ ] `v1.0.0-rc.1`, a pre-release.
+- [x] `v1.0.0-rc.1`, a pre-release (2026-12-05).
 
 ### Step 2: move the sites, February to March
 
