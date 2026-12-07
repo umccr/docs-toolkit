@@ -8,6 +8,24 @@ Releases up to `v0.3.1` were tagged in [umccr/docs-platform](https://github.com/
 are in its [changelog](https://github.com/umccr/docs-platform/blob/main/docs/site/changelog.md). This repository has
 the same history, and the tags from `v0.2.0` on the same files.
 
+## v1.0.0-rc.3
+
+The release candidate for `v1.0.0` in `v1.0.0-rc.1`'s place, with one fix: a site moving from `v0.3` could not
+publish. It is a pre-release: a site builds with it only once docs-platform's registry pins it, and `v0.3.3` stays the
+latest release. What changes for a site is in
+[`v1.0.0-rc.1`'s notes](https://github.com/umccr/docs-toolkit/releases/tag/v1.0.0-rc.1).
+
+`v1.0.0-rc.2` has no release: its tag went on `v1.0.0-rc.1`'s commit before this release merged, and the release
+workflow refused it. Never pin a site to it.
+
+- **`publish` counts pages for its mass-delete guard.** It still refuses to delete more than half of a site's pages
+  without `--allow-mass-delete`, but no longer counts the other files: Astro's `_astro/` files and Pagefind's index are
+  named after their content and change with a build, and a site moving from `v0.3` replaces every one of Material's
+  assets. `v1.0.0-rc.1` counted every file, so `/orcasonar/`'s first publish with it stopped before uploading
+  anything: it would have deleted 50 of 59 files, none of them pages. `/platform/`'s would have deleted 50 of 62.
+- **`make tag`** tags a release: `v` and `package.json`'s version, on `main` once the release pull request has
+  merged. It refuses a tag the release workflow would refuse, and one origin already has.
+
 ## v1.0.0-rc.1
 
 The release candidate for `v1.0.0`: the toolkit in TypeScript, building every site with Astro and Starlight in the

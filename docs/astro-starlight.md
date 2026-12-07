@@ -7,13 +7,14 @@ Node.js instead of Python. Sites keep their Markdown, their URLs and their look;
 [ADR-0003](https://github.com/umccr/docs-platform/blob/main/docs/design/adr/0003-build-engine.md) in docs-platform
 records the decision.
 
-Status on 2026-12-05: Step 1 is done. It merged into `main`, which is TypeScript only, and `v1.0.0-rc.1` is its
+Status on 2026-12-07: Step 1 is done. It merged into `main`, which is TypeScript only, and `v1.0.0-rc.3` is its
 release candidate. Every command works, for Markdown sites and Obsidian vaults, and sites look as they do today: the
 theme's components draw every part of the page, the chat panel included ([The theme](#the-theme)). The three live
 sites build with it, each page at its URL, once one link to a heading in `/management-knowledgebase/` is fixed: `v0.3`
 never checked that site's anchors. `export-kb` writes the same documents as `v0.3.3`, save the knowledgebase's
 properties cards, which are now HTML, and one title `v0.3` left with a backslash in it. Sites build with
-`v0.3.3` until Step 2 moves them; `v0.3.x` fixes come from the `v0.3` branch.
+`v0.3.3` until Step 2 moves them; `v0.3.x` fixes come from the `v0.3` branch. Step 2 has begun: docs-platform builds
+`v1` sites, and `/orcasonar/` and `/platform/` are pinned to the release candidate.
 
 ## Why
 
@@ -44,7 +45,7 @@ properties cards, which are now HTML, and one title `v0.3` left with a backslash
 | Scripts | every script is a file the page loads, none inline, so docs-platform's Content Security Policy can refuse inline scripts |
 | Files | images and other files are copied as they are, not resized or renamed |
 | URLs | every page keeps the URL it has today |
-| Versions | `v1.0.0`, with `v1.0.0-rc.1` first; fixes for the MkDocs toolkit are `v0.3.x`, from `main` until this work merges, then from the `v0.3` branch |
+| Versions | `v1.0.0`, with release candidates first; fixes for the MkDocs toolkit are `v0.3.x`, from `main` until this work merges, then from the `v0.3` branch |
 
 Why Node.js rather than Bun: Astro's guide to Bun still warns that some integrations may not work, and CodeBuild's
 images ship Node.js but not Bun. Node.js 22, which this repository uses now, reaches its end of life on 2027-04-30.
@@ -288,15 +289,16 @@ On docs-platform's `feat/toolkit-v1` branch, 2026-12-04:
   pages; the live sites compared locally. A linter is still to come.
 - [x] The Python removed from `main`, with `requirements/`, the `mkdocs.yml` files and Python's CI (2026-12-03).
 - [x] These pages rewritten for `v1.0.0`.
-- [x] `v1.0.0-rc.1`, a pre-release (2026-12-05).
+- [x] `v1.0.0-rc.1`, a pre-release (2026-12-05), and `v1.0.0-rc.3` in its place (2026-12-07): `rc.1`'s `publish`
+  refused to replace a `v0.3` site's assets, and `rc.2`'s tag went on `rc.1`'s commit, so it has no release.
 
 ### Step 2: move the sites, February to March
 
-- [ ] docs-platform: the install step, `docs-site.yml` as the registry's default `configPath`, the Content Security
-  Policy, CI and pages (`feat/toolkit-v1`).
+- [x] docs-platform: the install step, `docs-site.yml` as the registry's default `configPath`, the Content Security
+  Policy, CI and pages (`feat/toolkit-v1`, merged and deployed 2026-12-05).
 - [ ] Each site: its registry entry pinned to the release candidate with `docs-site.yml` as its settings, deployed,
   then the site's own pull request with `docs-site.yml` in place of `mkdocs.yml`.
-- [ ] `/orcasonar/` first, pinned to the release candidate: 15 pages, with diagrams.
+- [ ] `/orcasonar/` first, pinned to the release candidate: 8 pages, with diagrams.
 - [ ] `/platform/`, with the catalogue home page.
 - [ ] `/management-knowledgebase/`: 199 Obsidian notes.
 - [ ] `v1.0.0`, which becomes the latest release, so unpinned sites build with it at their next push.

@@ -72,12 +72,19 @@ Run `make check`, `make test` and `make sites`, and open the pull request `Relea
 
 ### 2. Merge and tag
 
+Tag only once the release pull request has merged, with `make tag` on `main`:
+
 ```sh
 git switch main && git pull --ff-only
 git log -1 --oneline                  # the release pull request's merge commit
-git tag -s vX.Y.Z -m "vX.Y.Z"         # -a instead of -s without a signing key
+make tag                              # vX.Y.Z, from package.json's version
 git push origin vX.Y.Z
 ```
+
+`make tag` names the tag after `package.json`'s version, signed when git has a signing key, otherwise annotated. It
+refuses unless `HEAD` is `origin/main` as it has just fetched, with nothing uncommitted, `CHANGELOG.md` has the
+version's section, and origin has no such tag yet. A tag made by hand before the merge lands on the previous release's
+commit, and the release workflow refuses it; a pushed tag cannot be moved, so the release then takes the next version.
 
 ### 3. Check the release
 
@@ -122,7 +129,8 @@ flowchart TD
 - The tag is `v` and the version in `package.json`, and `CHANGELOG.md` has a `## <tag>` section; the release workflow
   refuses anything else.
 - A suffix uses only letters, digits and dots, the only form docs-platform accepts.
-- Tags go on the release's merge commit, annotated or signed, and are never moved or deleted.
+- Tags go on the release's merge commit, annotated or signed, and are never moved or deleted. A tag the release
+  workflow refused stays, without a release, and is listed below; the release takes the next version.
 
 ### Tags so far
 
@@ -132,8 +140,10 @@ flowchart TD
 | `v0.2.0`, `v0.2.1` | 2026-10-28 | carried over from docs-platform; `v0.2.1`'s package still reads `0.2.0` |
 | `v0.3.0`, `v0.3.1` | 2026-11-04 | carried over from docs-platform |
 | `v0.3.2` | 2026-11-18 | the first from here, with a GitHub release |
-| `v0.3.3` | 2026-12-04 | a security fix; on 2026-12-05 the latest release |
-| `v1.0.0-rc.1` | 2026-12-05 | the release candidate for `v1.0.0`, a pre-release: only sites pinned to it |
+| `v0.3.3` | 2026-12-04 | a security fix; on 2026-12-07 the latest release |
+| `v1.0.0-rc.1` | 2026-12-05 | the first release candidate for `v1.0.0`, a pre-release; it cannot publish a site moving from `v0.3` |
+| `v1.0.0-rc.2` | 2026-12-07 | refused, with no release: tagged on `v1.0.0-rc.1`'s commit before its release pull request merged. Never pin it |
+| `v1.0.0-rc.3` | 2026-12-07 | the release candidate in `v1.0.0-rc.1`'s place: `publish` counts pages for its mass-delete guard |
 
 Each carried-over tag holds exactly what `toolkit/` held at that tag in docs-platform, so sites can roll back to it.
 The tags so far are annotated; none is signed.
@@ -217,11 +227,13 @@ live. Fix the cause on `main` and release the next patch.
 
 | The log says | Do |
 | --- | --- |
-| `Tag vX.Y.Z does not match the package version in package.json, A.B.C` | fix the version on `main`, and release the next patch |
-| `CHANGELOG.md has no '## vX.Y.Z' section to take the release notes from` | add the section, and release the next patch |
+| `Tag vX.Y.Z does not match the package version in package.json, A.B.C` | the tag is on a commit before the release pull request merged, or the version was not changed: release the next version from the merge commit, with `make tag` |
+| `CHANGELOG.md has no '## vX.Y.Z' section to take the release notes from` | add the section, and release the next version |
 | `Could not read the latest release: ...` | re-run it with `gh run rerun <run-id> --repo umccr/docs-toolkit --failed`; nothing was created |
 
-A refused tag has no release, so no unpinned site uses it. Leave it in place, and never pin a site to it.
+The next version is the next patch, or for a pre-release the next release candidate: `v1.0.0-rc.3` after
+`v1.0.0-rc.2`. A refused tag has no release, so no unpinned site uses it. Leave it in place, add it to
+[Tags so far](#tags-so-far) as refused, and never pin a site to it.
 
 ## Publish a site by hand
 

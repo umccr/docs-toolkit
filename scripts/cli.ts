@@ -60,7 +60,7 @@ options:
   --release <n>                publish only when no newer release of the site is live
   --documents <dir>            an export-kb folder to publish to OrcaSonar first
   --documents-bucket <name>    OrcaSonar's ingest bucket; read from SSM by default
-  --allow-mass-delete          let publish delete more than half of what is published
+  --allow-mass-delete          let publish delete more than half of a site's pages or documents
   --dry-run                    say what publish would do, and change nothing
   --branch <branch>            the branch fetch clones (default: the repository's own)
   --version                    the toolkit's version`;

@@ -31,6 +31,7 @@ names. The Makefile runs everything.
 | `make sites` | `check`, `build`, `verify-site` and `export-kb` for the examples and these pages, into `build/`, as CI runs them |
 | `make preview` | the showcase (`examples/showcase/`) on `http://localhost:4321/example-showcase/`, staged again as it changes; `SITE=` another example |
 | `make compare` | the showcase built with `v0.3` and with this toolkit, every page side by side at phone, tablet and desktop widths in both colour schemes, in `build/compare/index.html` |
+| `make tag` | the release tag, `v` and `package.json`'s version, on `main` once the release pull request has merged ([Merge and tag](#2-merge-and-tag)) |
 | `make clean` | build output and the last staged site |
 
 To run a command yourself: `pnpm umccr-docs <command> --config <docs-site.yml>`. To see a change on a real site,
@@ -149,14 +150,18 @@ Run `make check`, `make test` and `make sites`, then open the pull request.
 
 ### 2. Merge and tag
 
-Tag the merge commit as soon as it is on `main`. Only the platform owners can create `v*` tags
-([repository settings](#repository-settings)).
+Tag the merge commit as soon as it is on `main`, never before: a tag made before the merge lands on the previous
+release's commit. Only the platform owners can create `v*` tags ([repository settings](#repository-settings)).
 
 ```sh
-git -C main switch main && git -C main pull --ff-only   # HEAD is the merge commit
-git -C main tag -s v1.0.0 -m "v1.0.0"                   # -a instead of -s without a signing key
+git -C main pull --ff-only       # HEAD is the release pull request's merge commit
+make -C main tag                 # v1.0.0, from package.json's version
 git -C main push origin v1.0.0
 ```
+
+`make tag` refuses unless `HEAD` is `origin/main` as it has just fetched, with nothing uncommitted, `CHANGELOG.md` has
+the version's section, and origin has no such tag yet. It signs the tag when git has a signing key, and otherwise
+annotates it.
 
 ### 3. Check the GitHub release
 
@@ -164,7 +169,8 @@ The release workflow checks that the tag is the package version with a `v` in fr
 section of `CHANGELOG.md`, and creates the release. A tag with a `-`, such as `v1.0.0-rc.1`, makes a pre-release,
 and its package version is written the same way, `1.0.0-rc.1`. With release immutability on, the release locks the
 tag to its commit. A tag the workflow refuses has no release, and cannot be moved: fix the cause on `main`, and
-release the next patch version.
+release the next version, the next patch or, for a pre-release, the next release candidate
+([The release workflow refused a tag](docs/runbook.md#the-release-workflow-refused-a-tag)).
 
 The workflow marks the release **Latest** only when no released version is higher, so a patch to an older line leaves
 the sites where they are; a pre-release is never latest. Check that the latest release is the one you meant:

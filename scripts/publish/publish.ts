@@ -32,8 +32,16 @@ export const MARKER_NAME = '_publish.json';
 export const IMMUTABLE = 'public, max-age=31536000, immutable';
 export const REVALIDATE = 'no-cache';
 
-/** Refuse to delete more than this share of what is published, unless told to. */
+/** Refuse to delete more than this share of a site's pages, or of its documents, unless told to. */
 export const MASS_DELETE_RATIO = 0.5;
+
+/**
+ * A page of the site: what the mass-delete guard counts. The other files are named after their content and change with
+ * any build, Astro's `_astro/` files and Pagefind's index, and a site moving from `v0.3` replaces all of Material's.
+ */
+export function isPage(key: string): boolean {
+  return key.endsWith('.html');
+}
 
 /** Uploads at once: enough to publish a site in seconds, few enough not to be throttled. */
 const UPLOADS_AT_ONCE = 8;
@@ -181,10 +189,11 @@ export async function publish(siteDir: string, bucket: string, slug: string, opt
   const remote = await remoteKeys(s3, bucket, prefix);
   const wanted = new Set([...local.keys()].map((relative) => prefix + relative).concat(prefix + MARKER_NAME));
   const stale = [...remote].filter((key) => key.startsWith(prefix) && !wanted.has(key)).sort();
-  const published = [...remote].filter((key) => key !== prefix + MARKER_NAME).length;
-  if (published > 0 && stale.length > published * MASS_DELETE_RATIO && !allowMassDelete) {
+  const pages = [...remote].filter(isPage).length;
+  const stalePages = stale.filter(isPage).length;
+  if (pages > 0 && stalePages > pages * MASS_DELETE_RATIO && !allowMassDelete) {
     throw new DocsError(
-      `Publishing would delete ${stale.length} of the ${published} objects under ${prefix}. ` +
+      `Publishing would delete ${stalePages} of the ${pages} pages under ${prefix}. ` +
         'If that is intended (for example a restructure), rerun with --allow-mass-delete.',
     );
   }
