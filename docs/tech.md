@@ -114,6 +114,7 @@ CI never builds a live site: their content may be private, and this repository's
 | `make sites` | `check`, `build`, `verify-site` and `export-kb` for the examples and these pages, into `build/` |
 | `make preview` | the showcase on `http://localhost:4321/example-showcase/`; `SITE=` another example |
 | `make compare` | the showcase as `v0.3` and `v1.0.0` draw it, side by side, in `build/compare/index.html` |
+| `make tag` | the release tag, from `package.json`'s version, on `main` once the release pull request has merged |
 | `make clean` | build output and the last staged site; `node_modules` stays |
 | `pnpm sonar-types` | `src/lib/orcasonar/schema.d.ts`, from the pinned `openapi.yaml` |
 

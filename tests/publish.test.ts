@@ -16,6 +16,7 @@ import { parameter, sessionPolicy } from '../scripts/publish/aws.ts';
 import {
   cacheControlFor,
   IMMUTABLE,
+  isPage,
   MARKER_NAME,
   publish,
   publishDocuments,
@@ -101,14 +102,28 @@ describe('publish', () => {
     expect(cacheControlFor('pagefind/pagefind.js')).toBe(REVALIDATE);
   });
 
-  it('refuses to delete most of a site, unless told to', async () => {
+  it('refuses to delete most of a site’s pages, unless told to', async () => {
     const stale = Object.fromEntries(Array.from({ length: 10 }, (_, i) => [`sites/s/old-${i}.html`, 'x']));
     await expect(publish(folder(SITE), 'bucket', 's', { s3: new FakeS3(stale), log: quiet })).rejects.toThrow(
-      'Publishing would delete 10 of the 10 objects under sites/s/',
+      'Publishing would delete 10 of the 10 pages under sites/s/',
     );
     const s3 = new FakeS3(stale);
     await publish(folder(SITE), 'bucket', 's', { s3, log: quiet, allowMassDelete: true });
     expect([...s3.objects.keys()].filter((key) => key.includes('old-'))).toEqual([]);
+  });
+
+  it('replaces every other file without asking while the pages stay, as a site moving from v0.3 does', async () => {
+    // /orcasonar/ as v0.3.3 published it: 9 pages, and 50 of Material's assets, its search index and sitemaps.
+    const v03 = Object.fromEntries([
+      ...['index.html', 'guide/index.html'].map((page) => [`sites/s/${page}`, 'x']),
+      ...Array.from({ length: 50 }, (_, i) => [`sites/s/assets/javascripts/bundle-${i}.js`, 'x']),
+      [`sites/s/${MARKER_NAME}`, '{}'],
+    ]);
+    const s3 = new FakeS3(v03);
+    expect(await publish(folder(SITE), 'bucket', 's', { s3, log: quiet })).toEqual({ uploaded: 3, deleted: 50 });
+    expect([...s3.objects.keys()].filter((key) => key.includes('/assets/'))).toEqual([]);
+    expect(isPage('sites/s/guide/index.html')).toBe(true);
+    expect(isPage('sites/s/pagefind/fragment/en_1a2b.pf_fragment')).toBe(false);
   });
 
   it('refuses an empty site, a bad slug, a bad bucket and a site holding the marker', async () => {

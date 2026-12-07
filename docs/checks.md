@@ -181,7 +181,7 @@ Listed under `<dir> is not safe to publish:`; a clean site prints `<dir> passed 
 | `'<bucket>' is not a bucket name` | correct `--bucket` |
 | `<dir> has no index.html; refusing to publish an empty or partial site` | publish the directory `build` wrote |
 | `The site must not contain _publish.json; the publisher writes it` | rename that file |
-| `Publishing would delete <n> of the <m> objects under sites/<slug>/. If that is intended (for example a restructure), rerun with --allow-mass-delete.` | check the build; for a deliberate restructure, the platform team reruns with `--allow-mass-delete`. The same guard covers documents under `docs/<slug>/` |
+| `Publishing would delete <n> of the <m> pages under sites/<slug>/. If that is intended (for example a restructure), rerun with --allow-mass-delete.` | check the build: it lost more than half the site's pages. Other files, named after their content, are not counted. For a deliberate restructure, the platform team reruns with `--allow-mass-delete`. The same guard covers documents under `docs/<slug>/` |
 | `<dir> has no documents; refusing to empty docs/<slug>/`, `<dir> is not a directory; run umccr-docs export-kb first` | run `export-kb`, and check its output |
 | `Some stale objects could not be deleted` | check the role's permissions, then publish again |
 
