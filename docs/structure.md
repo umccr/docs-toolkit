@@ -203,7 +203,7 @@ both this policy and the role allow:
 | --- | --- |
 | `.github/workflows/ci.yml` | two jobs on every pull request and push to `main` ([Tests and CI](tech.md#tests-and-ci)) |
 | `.github/workflows/release.yml` | the GitHub release for each `v*` tag ([The tag system](runbook.md#the-tag-system)) |
-| Tags and releases | tags `v0.2.0` to `v0.3.3`, and `v1.0.0-rc.1` to `v1.0.0-rc.3`; `v0.3.2` and `v0.3.3` have GitHub releases, `v1.0.0-rc.1` and `v1.0.0-rc.3` pre-releases, and `v1.0.0-rc.2`, which the release workflow refused, none |
+| Tags and releases | tags `v0.2.0` to `v0.3.3`, `v1.0.0-rc.1` to `v1.0.0-rc.3`, and `v1.0.0`; `v0.3.2`, `v0.3.3` and `v1.0.0`, the latest, have GitHub releases, `v1.0.0-rc.1` and `v1.0.0-rc.3` pre-releases, and `v1.0.0-rc.2`, which the release workflow refused, none |
 | The `v0.3` branch | the Python toolkit, for `v0.3.x` fixes until every site has moved |
 | `https://github.com/umccr/docs-toolkit/releases/latest` | redirects to the latest release, which docs-platform reads to resolve `latest` |
 | Rulesets | `protect-main` on `main`; none on tags yet ([Repository settings](runbook.md#repository-settings)) |

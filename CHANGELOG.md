@@ -8,6 +8,31 @@ Releases up to `v0.3.1` were tagged in [umccr/docs-platform](https://github.com/
 are in its [changelog](https://github.com/umccr/docs-platform/blob/main/docs/site/changelog.md). This repository has
 the same history, and the tags from `v0.2.0` on the same files.
 
+## v1.0.0
+
+The toolkit on Astro and Starlight, in TypeScript, and the latest release in `v0.3.3`'s place. It is
+`v1.0.0-rc.3`'s code, unchanged, which `/orcasonar/`, `/platform/` and `/management-knowledgebase/` have built with
+since 2026-12-07. A site builds with it from a `docs-site.yml` in place of its `mkdocs.yml`, and docs-platform
+installs it with pnpm rather than pip. Every page keeps its URL and its look.
+
+What changes for a site, in full in
+[`v1.0.0-rc.1`'s notes](https://github.com/umccr/docs-toolkit/releases/tag/v1.0.0-rc.1):
+
+- **Settings:** `docs-site.yml` replaces `mkdocs.yml`. On a repository that still has a `mkdocs.yml`, `check` prints
+  it written as `docs-site.yml`. The `v0.3` toolkit cannot read `docs-site.yml`, so a site's settings file and its
+  toolkit release change together.
+- **Links to headings are checked:** a link to a heading that is not on the page stops the build. `<a id="name"></a>`
+  marks a place that is not a heading.
+- **Markdown:** Starlight's callouts, such as `:::note`, are the documented syntax, and `!!!` and `???` still work.
+  Content tabs, attribute lists, `++keys++`, `==highlight==`, definition lists, abbreviations and inline code
+  highlighting stop the build, each with what to write instead. Pages are `.md` files only.
+- **Search runs WebAssembly** (Pagefind): docs-platform's Content Security Policy allows `'wasm-unsafe-eval'`. The
+  chat panel opens with ⌘I or Ctrl+I.
+
+docs-platform's registry pins the three sites to `v1.0.0-rc.3`; once the pins are removed, each builds with the
+latest release at its next push. `v0.3.x` fixes, for a site pinned to `v0.3.3`, come from the `v0.3` branch until
+2027-05-05, and are never latest.
+
 ## v1.0.0-rc.3
 
 The release candidate for `v1.0.0` in `v1.0.0-rc.1`'s place, with one fix: a site moving from `v0.3` could not

@@ -10,7 +10,7 @@ Install the release your site builds with, the latest unless its registry entry 
 `serve` with your site's `docs-site.yml`:
 
 ```sh
-git clone --branch v1.0.0-rc.3 https://github.com/umccr/docs-toolkit.git && cd docs-toolkit   # the release your site pins
+git clone --branch v1.0.0 https://github.com/umccr/docs-toolkit.git && cd docs-toolkit   # the release your site pins
 corepack enable && pnpm install --frozen-lockfile
 pnpm umccr-docs serve --config ../my-site/docs-site.yml   # http://localhost:4321/<slug>/
 ```

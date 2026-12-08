@@ -47,8 +47,7 @@ git clone --bare git@github.com:umccr/docs-toolkit.git docs-toolkit/.git
 cd docs-toolkit
 git config remote.origin.fetch '+refs/heads/*:refs/remotes/origin/*' && git fetch origin
 git worktree add main main
-git worktree add v0.3 v0.3                                   # the toolkit the sites build with today; until
-                                                             # the branch is on GitHub: -b v0.3 v0.3 v0.3.2
+git worktree add v0.3 v0.3                                   # the Python toolkit, for v0.3.x fixes and make compare
 git worktree add fix-something -b fix/something origin/main  # a folder per branch, named after it
 ```
 
@@ -194,8 +193,8 @@ release back, follow umccr/docs-platform's runbook,
   [the plan](docs/astro-starlight.md)): a new engine, language and Markdown syntax, so it takes the first major
   version. From then on, a change that could break an existing site, such as a contract rule or a removed syntax,
   takes the next major version and a migration note; fixes and compatible additions take the next patch.
-- Fixes for the Python toolkit the sites build with today are `v0.3.x` releases: from `main` until this work merges,
-  then from the `v0.3` branch, made the same way with its own `CONTRIBUTING.md`.
+- Fixes for the Python toolkit are `v0.3.x` releases from the `v0.3` branch until 2027-05-05, made the same way with
+  its own `CONTRIBUTING.md`. A site builds with one only when docs-platform's registry pins it: none is ever latest.
 - docs-platform's registry takes `latest`, a release tag or a full commit SHA as a site's `toolkitRef`, never a
   branch, which would build sites with code nobody released.
 
