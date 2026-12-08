@@ -140,10 +140,11 @@ flowchart TD
 | `v0.2.0`, `v0.2.1` | 2026-10-28 | carried over from docs-platform; `v0.2.1`'s package still reads `0.2.0` |
 | `v0.3.0`, `v0.3.1` | 2026-11-04 | carried over from docs-platform |
 | `v0.3.2` | 2026-11-18 | the first from here, with a GitHub release |
-| `v0.3.3` | 2026-12-04 | a security fix; on 2026-12-07 the latest release |
+| `v0.3.3` | 2026-12-04 | a security fix; the latest release until `v1.0.0` |
 | `v1.0.0-rc.1` | 2026-12-05 | the first release candidate for `v1.0.0`, a pre-release; it cannot publish a site moving from `v0.3` |
 | `v1.0.0-rc.2` | 2026-12-07 | refused, with no release: tagged on `v1.0.0-rc.1`'s commit before its release pull request merged. Never pin it |
 | `v1.0.0-rc.3` | 2026-12-07 | the release candidate in `v1.0.0-rc.1`'s place: `publish` counts pages for its mass-delete guard |
+| `v1.0.0` | 2026-12-08 | the toolkit on Astro and Starlight, `v1.0.0-rc.3`'s code; the latest release |
 
 Each carried-over tag holds exactly what `toolkit/` held at that tag in docs-platform, so sites can roll back to it.
 The tags so far are annotated; none is signed.
@@ -180,7 +181,7 @@ A site's `configPath` must suit its release: `docs-site.yml` for `v1`, `mkdocs.y
 
 Releases are semantic versions, and the package version is the tag without its `v`. `v1.0.0` is the toolkit on Astro
 and Starlight ([Moving to Astro and Starlight](astro-starlight.md)): a new engine, language and Markdown syntax, so it
-takes the first major version. From then on, a breaking change takes a new major version. Until every site has moved,
+takes the first major version. From then on, a breaking change takes a new major version. Until 2027-05-05,
 fixes for the MkDocs toolkit are `v0.3.x` releases from the `v0.3` branch, and a breaking change there would take the
 next minor version and a migration note.
 

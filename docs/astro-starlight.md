@@ -7,14 +7,13 @@ Node.js instead of Python. Sites keep their Markdown, their URLs and their look;
 [ADR-0003](https://github.com/umccr/docs-platform/blob/main/docs/design/adr/0003-build-engine.md) in docs-platform
 records the decision.
 
-Status on 2026-12-07: Step 1 is done. It merged into `main`, which is TypeScript only, and `v1.0.0-rc.3` is its
-release candidate. Every command works, for Markdown sites and Obsidian vaults, and sites look as they do today: the
-theme's components draw every part of the page, the chat panel included ([The theme](#the-theme)). The three live
-sites build with it, each page at its URL, once one link to a heading in `/management-knowledgebase/` is fixed: `v0.3`
-never checked that site's anchors. `export-kb` writes the same documents as `v0.3.3`, save the knowledgebase's
-properties cards, which are now HTML, and one title `v0.3` left with a backslash in it. Sites build with
-`v0.3.3` until Step 2 moves them; `v0.3.x` fixes come from the `v0.3` branch. Step 2 has begun: docs-platform builds
-`v1` sites, and `/orcasonar/` and `/platform/` are pinned to the release candidate.
+Status on 2026-12-08: Steps 1 and 2 are done, save the clean-up after them. `main` is TypeScript only, and `v1.0.0`
+is the latest release, the code of its release candidate `v1.0.0-rc.3`. Every command works, for Markdown sites and
+Obsidian vaults, and sites look as they did: the theme's components draw every part of the page, the chat panel
+included ([The theme](#the-theme)). The three live sites moved to `v1.0.0-rc.3` on 2026-12-07, each page at its
+URL; `/management-knowledgebase/` first fixed one link to a heading, as `v0.3` never checked that site's
+anchors. `export-kb` writes the same documents as `v0.3.3`, save the knowledgebase's properties cards, which are now
+HTML, and one title `v0.3` left with a backslash in it. `v0.3.x` fixes come from the `v0.3` branch until 2027-05-05.
 
 ## Why
 
@@ -296,12 +295,13 @@ On docs-platform's `feat/toolkit-v1` branch, 2026-12-04:
 
 - [x] docs-platform: the install step, `docs-site.yml` as the registry's default `configPath`, the Content Security
   Policy, CI and pages (`feat/toolkit-v1`, merged and deployed 2026-12-05).
-- [ ] Each site: its registry entry pinned to the release candidate with `docs-site.yml` as its settings, deployed,
+- [x] Each site: its registry entry pinned to the release candidate with `docs-site.yml` as its settings, deployed,
   then the site's own pull request with `docs-site.yml` in place of `mkdocs.yml`.
-- [ ] `/orcasonar/` first, pinned to the release candidate: 8 pages, with diagrams.
-- [ ] `/platform/`, with the catalogue home page.
-- [ ] `/management-knowledgebase/`: 199 Obsidian notes.
-- [ ] `v1.0.0`, which becomes the latest release, so unpinned sites build with it at their next push.
+- [x] `/orcasonar/` first, pinned to the release candidate: 8 pages, with diagrams (2026-12-07).
+- [x] `/platform/`, with the catalogue home page (2026-12-07).
+- [x] `/management-knowledgebase/`: 199 Obsidian notes (2026-12-07).
+- [x] `v1.0.0`, which becomes the latest release, so unpinned sites build with it at their next push (2026-12-08).
+- [ ] docs-platform: the three registry entries' `v1.0.0-rc.3` pins removed, so each site follows the latest release.
 - [ ] Remove the pip install once no site pins `v0.x`, and retire the `v0.3` branch after 2027-05-05.
 
 ## Risks
