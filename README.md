@@ -5,7 +5,7 @@
 vault, into a site with Astro and Starlight, drawn by the UMCCR theme's own components, and refuses anything that could
 run code on the origin all the sites share.
 
-> **Status, 2026-12-09:** `v1.0.0`, in TypeScript, is the latest release, and every site follows it, from a
+> **Status, 2026-12-10:** `v1.0.0`, in TypeScript, is the latest release, and every site follows it, from a
 > `docs-site.yml` ([Moving to Astro and Starlight](docs/astro-starlight.md)). `v0.3.3`, the Python toolkit on MkDocs,
 > keeps the `v0.3` branch for fixes until 2027-05-05, though docs-platform builds no site with it any more.
 
@@ -40,7 +40,7 @@ On a repository that still has a `mkdocs.yml`, `check` prints it written as `doc
 
 Every site builds with this repository's latest release, unless docs-platform's site registry pins a tag or a commit
 (`toolkitRef`, [ADR-0011](https://github.com/umccr/docs-platform/blob/main/docs/design/adr/0011-latest-toolkit-release.md)).
-The site pipeline installs `v1.0.0` and later only, with pnpm, since 2026-12-09
+The site pipeline installs `v1.0.0` and later only, with pnpm, since 2026-12-10
 ([Structure](docs/structure.md#how-docs-platform-runs-the-toolkit)).
 
 ## Documentation

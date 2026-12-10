@@ -22,7 +22,7 @@ site.
 | Command | `umccr-docs`, `scripts/cli.ts` in the `umccr-docs` package |
 | Version on `main` | `1.0.0`, the toolkit on Astro and Starlight |
 | Latest release, 2026-12-09 | `v1.0.0`, the code of its release candidate `v1.0.0-rc.3` |
-| Older line | `v0.3.3`, the Python toolkit on MkDocs, with fixes from the `v0.3` branch until 2027-05-05; docs-platform builds no site with it since 2026-12-09 |
+| Older line | `v0.3.3`, the Python toolkit on MkDocs, with fixes from the `v0.3` branch until 2027-05-05; docs-platform builds no site with it since 2026-12-10 |
 | Distribution | git tags with immutable GitHub releases; not on npm |
 | Runtime | Node.js 24, which runs the TypeScript directly; pnpm 10 through corepack |
 | Engine | Astro `7.4.13` with Starlight `0.43.1` |
@@ -124,7 +124,7 @@ change in docs-platform
 - Mermaid diagrams are drawn in the reader's browser, so no check catches a broken one.
 - One site builds at a time in one checkout of the toolkit: a build replaces the last site staged there.
 
-## Where it stands, on 2026-12-09
+## Where it stands, on 2026-12-10
 
 | Date | Milestone |
 | --- | --- |
@@ -140,7 +140,8 @@ change in docs-platform
 | 2026-12-07 | `v1.0.0-rc.3`: `publish` counts pages for its mass-delete guard, so a site moving from `v0.3` can publish |
 | 2026-12-07 | `/orcasonar/`, `/platform/` and `/management-knowledgebase/` build with `v1.0.0-rc.3`, from `docs-site.yml` |
 | 2026-12-09 | `v1.0.0`, the latest release: `v1.0.0-rc.3`'s code |
-| 2026-12-09 | the sites follow the latest release again, and docs-platform's site pipeline installs `v1.0.0` and later only |
+| 2026-12-09 | the sites follow the latest release again |
+| 2026-12-10 | docs-platform's site pipeline installs `v1.0.0` and later only |
 
 Release notes from `v0.3.2` are in [CHANGELOG.md](https://github.com/umccr/docs-toolkit/blob/main/CHANGELOG.md), and
 earlier ones in docs-platform's [changelog](https://github.com/umccr/docs-platform/blob/main/docs/site/changelog.md).

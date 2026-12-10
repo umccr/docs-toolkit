@@ -164,7 +164,7 @@ otherwise marks every new release Latest.
 | `latest`, the default (`DOCS_TOOLKIT_REF`) | the latest release when each site release starts |
 | a release tag or a full commit | that release, until the entry changes |
 | a branch | nothing: the registry refuses it |
-| a `v0.x` tag | nothing: the registry refuses it, since 2026-12-09 |
+| a `v0.x` tag | nothing: the registry refuses it, since 2026-12-10 |
 
 The fetch build resolves `latest` once per site release, by following `releases/latest` to a `vX.Y.Z` tag. Every step
 of the run, and any retry, installs that tag; the site pipeline refuses a `TOOLKIT_REF` that is not a tag or a commit.
@@ -185,7 +185,7 @@ Releases are semantic versions, and the package version is the tag without its `
 and Starlight ([Moving to Astro and Starlight](astro-starlight.md)): a new engine, language and Markdown syntax, so it
 takes the first major version. From then on, a breaking change takes a new major version. Until 2027-05-05,
 fixes for the MkDocs toolkit are `v0.3.x` releases from the `v0.3` branch, and a breaking change there would take the
-next minor version and a migration note. docs-platform has built no site with a `v0.x` release since 2026-12-09, when
+next minor version and a migration note. docs-platform has built no site with a `v0.x` release since 2026-12-10, when
 its site pipeline stopped installing them; after 2027-05-05 the line is retired
 ([Retire the v0.3 line](#retire-the-v03-line)).
 
@@ -219,7 +219,7 @@ gh release edit v1.0.0 --repo umccr/docs-toolkit --latest   # for example, back 
 ```
 
 Never mark a `v0.x` release Latest: docs-platform's site pipeline has installed `v1.0.0` and later only since
-2026-12-09, so every unpinned site would stop at Build. No site can be pinned to `v0.x` either, as the registry refuses
+2026-12-10, so every unpinned site would stop at Build. No site can be pinned to `v0.x` either, as the registry refuses
 it. Going back to `v0.3` would first take docs-platform restoring the `v0.x` install
 ([Move a site to toolkit v1](https://github.com/umccr/docs-platform/blob/main/docs/site/runbook.md#move-a-site-to-toolkit-v1)),
 so roll back to an earlier `v1` release, or fix forward, instead.
@@ -242,7 +242,7 @@ The next version is the next patch, or for a pre-release the next release candid
 ## Retire the v0.3 line
 
 On or after 2027-05-05, when Material for MkDocs stops getting fixes, the `v0.3` branch stops getting them too.
-docs-platform's site pipeline has installed `v1.0.0` and later only since 2026-12-09, so no site builds with `v0.3`
+docs-platform's site pipeline has installed `v1.0.0` and later only since 2026-12-10, so no site builds with `v0.3`
 and nothing is deployed. The tags `v0.3.0` to `v0.3.3` and their releases stay: the tag rulesets keep them.
 
 1. Check that nothing still needs the branch: no open pull request into `v0.3`
