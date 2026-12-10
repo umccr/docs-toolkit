@@ -61,7 +61,8 @@ curl -fsS https://api.github.com/repos/actions/checkout/commits/v7.0.1 | node -e
 
 A change that could break a site takes the next major version, with a migration note; fixes and compatible additions
 take the next patch ([Versioning](#versioning)). Fixes for the MkDocs toolkit, `v0.3.4` and later, take the same steps
-on the `v0.3` branch instead of `main`, with its own runbook. On a branch `release/vX.Y.Z` off `main`:
+on the `v0.3` branch instead of `main`, with its own runbook, until 2027-05-05
+([Retire the v0.3 line](#retire-the-v03-line)). On a branch `release/vX.Y.Z` off `main`:
 
 | File | Change |
 | --- | --- |
@@ -144,9 +145,9 @@ flowchart TD
 | `v1.0.0-rc.1` | 2026-12-05 | the first release candidate for `v1.0.0`, a pre-release; it cannot publish a site moving from `v0.3` |
 | `v1.0.0-rc.2` | 2026-12-07 | refused, with no release: tagged on `v1.0.0-rc.1`'s commit before its release pull request merged. Never pin it |
 | `v1.0.0-rc.3` | 2026-12-07 | the release candidate in `v1.0.0-rc.1`'s place: `publish` counts pages for its mass-delete guard |
-| `v1.0.0` | 2026-12-08 | the toolkit on Astro and Starlight, `v1.0.0-rc.3`'s code; the latest release |
+| `v1.0.0` | 2026-12-09 | the toolkit on Astro and Starlight, `v1.0.0-rc.3`'s code; the latest release |
 
-Each carried-over tag holds exactly what `toolkit/` held at that tag in docs-platform, so sites can roll back to it.
+Each carried-over tag holds exactly what `toolkit/` held at that tag in docs-platform.
 The tags so far are annotated; none is signed.
 
 ### Which release is latest
@@ -163,16 +164,17 @@ otherwise marks every new release Latest.
 | `latest`, the default (`DOCS_TOOLKIT_REF`) | the latest release when each site release starts |
 | a release tag or a full commit | that release, until the entry changes |
 | a branch | nothing: the registry refuses it |
+| a `v0.x` tag | nothing: the registry refuses it, since 2026-12-09 |
 
 The fetch build resolves `latest` once per site release, by following `releases/latest` to a `vX.Y.Z` tag. Every step
 of the run, and any retry, installs that tag; the site pipeline refuses a `TOOLKIT_REF` that is not a tag or a commit.
-A site's `configPath` must suit its release: `docs-site.yml` for `v1`, `mkdocs.yml` for `v0.x`.
+A site's `configPath` names a `docs-site.yml`: the registry refuses a `mkdocs.yml`, which only `v0.x` read.
 
 ### What protects a tag
 
-| Protection | On 2026-12-04 |
+| Protection | On 2026-12-09 |
 | --- | --- |
-| A `v*` tag ruleset: only the platform owners create tags, and nobody updates or deletes them | not created yet |
+| `v*` tag rulesets: only the platform owners create tags (`v-tags-create`), and nobody updates or deletes them (`v-tags-immutable`) | on |
 | Release immutability: each release locks its tag to its commit | on |
 | The release workflow's version and changelog checks | in place |
 | Review on `main`: one approval and the `ci` checks | a pull request is required; approval and checks are not yet |
@@ -183,7 +185,9 @@ Releases are semantic versions, and the package version is the tag without its `
 and Starlight ([Moving to Astro and Starlight](astro-starlight.md)): a new engine, language and Markdown syntax, so it
 takes the first major version. From then on, a breaking change takes a new major version. Until 2027-05-05,
 fixes for the MkDocs toolkit are `v0.3.x` releases from the `v0.3` branch, and a breaking change there would take the
-next minor version and a migration note.
+next minor version and a migration note. docs-platform has built no site with a `v0.x` release since 2026-12-09, when
+its site pipeline stopped installing them; after 2027-05-05 the line is retired
+([Retire the v0.3 line](#retire-the-v03-line)).
 
 ## Try a release on one site first
 
@@ -214,12 +218,11 @@ publishes something wrong:
 gh release edit v1.0.0 --repo umccr/docs-toolkit --latest   # for example, back from v1.0.1 to v1.0.0
 ```
 
-Never mark a `v0.x` release Latest once sites read `docs-site.yml`: the `v0.x` toolkit cannot read it, so every
-unpinned site would stop at Build. Move a site from `v1` back to `v0.x` on its own, with its registry entry pinned to
-`v0.3.3` or later and `configPath: 'mkdocs.yml'`, and its `mkdocs.yml` back
-([Move a site to toolkit v1](https://github.com/umccr/docs-platform/blob/main/docs/site/runbook.md#move-a-site-to-toolkit-v1)).
-`v0.3.3` is the oldest release a site may build with: docs-platform's Content Security Policy runs no inline script,
-and earlier releases write Material's scripts inline.
+Never mark a `v0.x` release Latest: docs-platform's site pipeline has installed `v1.0.0` and later only since
+2026-12-09, so every unpinned site would stop at Build. No site can be pinned to `v0.x` either, as the registry refuses
+it. Going back to `v0.3` would first take docs-platform restoring the `v0.x` install
+([Move a site to toolkit v1](https://github.com/umccr/docs-platform/blob/main/docs/site/runbook.md#move-a-site-to-toolkit-v1)),
+so roll back to an earlier `v1` release, or fix forward, instead.
 
 Retrying an old site release does not help: it keeps its `TOOLKIT_REF`, and is skipped when a newer site release is
 live. Fix the cause on `main` and release the next patch.
@@ -235,6 +238,31 @@ live. Fix the cause on `main` and release the next patch.
 The next version is the next patch, or for a pre-release the next release candidate: `v1.0.0-rc.3` after
 `v1.0.0-rc.2`. A refused tag has no release, so no unpinned site uses it. Leave it in place, add it to
 [Tags so far](#tags-so-far) as refused, and never pin a site to it.
+
+## Retire the v0.3 line
+
+On or after 2027-05-05, when Material for MkDocs stops getting fixes, the `v0.3` branch stops getting them too.
+docs-platform's site pipeline has installed `v1.0.0` and later only since 2026-12-09, so no site builds with `v0.3`
+and nothing is deployed. The tags `v0.3.0` to `v0.3.3` and their releases stay: the tag rulesets keep them.
+
+1. Check that nothing still needs the branch: no open pull request into `v0.3`
+   (<https://github.com/umccr/docs-toolkit/pulls?q=is%3Aopen+base%3Av0.3>), and no fix on it without a release, so
+   that `git -C main log --oneline v0.3.3..origin/v0.3` prints nothing (name the last `v0.3.x` tag if one followed).
+2. On a branch `docs/retire-v0.3` off `main`, change the pages that promise `v0.3.x` fixes to say the line was retired,
+   and when: the status in `README.md`; the worktree list and Versioning in `CONTRIBUTING.md`, where the `v0.3`
+   worktree becomes `git worktree add --detach v0.3 v0.3.3`, so `make compare` keeps building with that tag; the
+   Older line and the open item in [What it is](product.md); [Prepare](#1-prepare), [Versioning](#versioning) and
+   this section here; the last item of
+   [the plan's Step 2](astro-starlight.md#step-2-move-the-sites-february-to-march); and the `v0.3` branch in
+   [Structure](structure.md#github-resources). `git grep -n 2027-05-05` lists them. Merge it.
+3. Delete the branch on GitHub, and in your checkout keep the `v0.3` worktree on the tag for `make compare`:
+
+   ```sh
+   cd docs-toolkit
+   git -C main push origin --delete v0.3
+   git -C v0.3 switch --detach v0.3.3
+   git -C main branch -D v0.3
+   ```
 
 ## Publish a site by hand
 
@@ -269,10 +297,10 @@ the latest release. People read them, and the chat panel quotes them out of cont
 
 These guard every unpinned site, and an organisation owner sets them:
 
-| Setting | Should be | On 2026-12-04 |
+| Setting | Should be | On 2026-12-09 |
 | --- | --- | --- |
 | `main` ruleset | a pull request with one approval and the two `ci` checks; no force pushes or deletion | `protect-main`: a pull request, no force pushes or deletion; no approval or checks |
-| `v*` tag ruleset | only the platform owners create tags; nobody updates or deletes one | none |
+| `v*` tag rulesets | only the platform owners create tags; nobody updates or deletes one ([two rulesets](https://github.com/umccr/docs-toolkit/blob/main/CONTRIBUTING.md#repository-settings)) | `v-tags-create`: creation, with the owners as its bypass list; `v-tags-immutable`: updates, deletions and force pushes, with no bypass list |
 | Release immutability | on | on |
 | Secret scanning, push protection, Dependabot alerts, private vulnerability reporting | on | visible only to admins |
 

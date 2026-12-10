@@ -21,12 +21,12 @@ site.
 | Repository | [umccr/docs-toolkit](https://github.com/umccr/docs-toolkit), public, MIT licence |
 | Command | `umccr-docs`, `scripts/cli.ts` in the `umccr-docs` package |
 | Version on `main` | `1.0.0`, the toolkit on Astro and Starlight |
-| Latest release, 2026-12-08 | `v1.0.0`, the code of its release candidate `v1.0.0-rc.3` |
-| Older line | `v0.3.3`, the Python toolkit on MkDocs, with fixes from the `v0.3` branch until 2027-05-05 |
+| Latest release, 2026-12-09 | `v1.0.0`, the code of its release candidate `v1.0.0-rc.3` |
+| Older line | `v0.3.3`, the Python toolkit on MkDocs, with fixes from the `v0.3` branch until 2027-05-05; docs-platform builds no site with it since 2026-12-09 |
 | Distribution | git tags with immutable GitHub releases; not on npm |
 | Runtime | Node.js 24, which runs the TypeScript directly; pnpm 10 through corepack |
 | Engine | Astro `7.4.13` with Starlight `0.43.1` |
-| Sites, on 2026-12-08 | `/orcasonar/`, `/platform/` and `/management-knowledgebase/`, from `docs-site.yml`, pinned to `v1.0.0-rc.3` until docs-platform removes the pins |
+| Sites, on 2026-12-09 | `/orcasonar/`, `/platform/` and `/management-knowledgebase/`, from `docs-site.yml`, following the latest release |
 | Owner | the UMCCR platform team |
 
 ## Who uses it
@@ -124,7 +124,7 @@ change in docs-platform
 - Mermaid diagrams are drawn in the reader's browser, so no check catches a broken one.
 - One site builds at a time in one checkout of the toolkit: a build replaces the last site staged there.
 
-## Where it stands, on 2026-12-08
+## Where it stands, on 2026-12-09
 
 | Date | Milestone |
 | --- | --- |
@@ -139,7 +139,8 @@ change in docs-platform
 | 2026-12-05 | `v1.0.0-rc.1`, its release candidate: a pre-release, which only sites pinned to it build with |
 | 2026-12-07 | `v1.0.0-rc.3`: `publish` counts pages for its mass-delete guard, so a site moving from `v0.3` can publish |
 | 2026-12-07 | `/orcasonar/`, `/platform/` and `/management-knowledgebase/` build with `v1.0.0-rc.3`, from `docs-site.yml` |
-| 2026-12-08 | `v1.0.0`, the latest release: `v1.0.0-rc.3`'s code |
+| 2026-12-09 | `v1.0.0`, the latest release: `v1.0.0-rc.3`'s code |
+| 2026-12-09 | the sites follow the latest release again, and docs-platform's site pipeline installs `v1.0.0` and later only |
 
 Release notes from `v0.3.2` are in [CHANGELOG.md](https://github.com/umccr/docs-toolkit/blob/main/CHANGELOG.md), and
 earlier ones in docs-platform's [changelog](https://github.com/umccr/docs-platform/blob/main/docs/site/changelog.md).
@@ -148,10 +149,9 @@ earlier ones in docs-platform's [changelog](https://github.com/umccr/docs-platfo
 
 | Open item | Decided in |
 | --- | --- |
-| docs-platform's registry: the sites' `v1.0.0-rc.3` pins removed, then the pip install | [Moving to Astro and Starlight](astro-starlight.md#steps) |
 | A UMCCR profile that gathers the docs.umccr.org values, so others could use the toolkit | [ADR-0010](https://github.com/umccr/docs-platform/blob/main/docs/design/adr/0010-toolkit-repository.md) |
-| Rulesets: `main` requires no approval or checks yet, and nothing protects `v*` tags | [Repository settings](runbook.md#repository-settings) |
-| GitHub releases for the carried-over tags `v0.2.0` to `v0.3.1`, needed before rolling back to one | [Roll back a release](runbook.md#roll-back-a-release) |
+| Rulesets: `main` requires no approval or checks yet | [Repository settings](runbook.md#repository-settings) |
+| The `v0.3` branch retired after 2027-05-05 | [Retire the v0.3 line](runbook.md#retire-the-v03-line) |
 | A linter for the TypeScript | [Moving to Astro and Starlight](astro-starlight.md#steps) |
 
 ## Vocabulary

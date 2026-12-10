@@ -7,13 +7,14 @@ Node.js instead of Python. Sites keep their Markdown, their URLs and their look;
 [ADR-0003](https://github.com/umccr/docs-platform/blob/main/docs/design/adr/0003-build-engine.md) in docs-platform
 records the decision.
 
-Status on 2026-12-08: Steps 1 and 2 are done, save the clean-up after them. `main` is TypeScript only, and `v1.0.0`
-is the latest release, the code of its release candidate `v1.0.0-rc.3`. Every command works, for Markdown sites and
+Status on 2026-12-09: Steps 1 and 2 are done, save retiring the `v0.3` branch after 2027-05-05. `main` is TypeScript
+only, and `v1.0.0` is the latest release, the code of its release candidate `v1.0.0-rc.3`. Every command works, for Markdown sites and
 Obsidian vaults, and sites look as they did: the theme's components draw every part of the page, the chat panel
 included ([The theme](#the-theme)). The three live sites moved to `v1.0.0-rc.3` on 2026-12-07, each page at its
-URL; `/management-knowledgebase/` first fixed one link to a heading, as `v0.3` never checked that site's
+URL, and follow the latest release since 2026-12-09; `/management-knowledgebase/` first fixed one link to a heading, as `v0.3` never checked that site's
 anchors. `export-kb` writes the same documents as `v0.3.3`, save the knowledgebase's properties cards, which are now
-HTML, and one title `v0.3` left with a backslash in it. `v0.3.x` fixes come from the `v0.3` branch until 2027-05-05.
+HTML, and one title `v0.3` left with a backslash in it. `v0.3.x` fixes come from the `v0.3` branch until 2027-05-05,
+though docs-platform's site pipeline installs `v1.0.0` and later only since 2026-12-09.
 
 ## Why
 
@@ -300,16 +301,19 @@ On docs-platform's `feat/toolkit-v1` branch, 2026-12-04:
 - [x] `/orcasonar/` first, pinned to the release candidate: 8 pages, with diagrams (2026-12-07).
 - [x] `/platform/`, with the catalogue home page (2026-12-07).
 - [x] `/management-knowledgebase/`: 199 Obsidian notes (2026-12-07).
-- [x] `v1.0.0`, which becomes the latest release, so unpinned sites build with it at their next push (2026-12-08).
-- [ ] docs-platform: the three registry entries' `v1.0.0-rc.3` pins removed, so each site follows the latest release.
-- [ ] Remove the pip install once no site pins `v0.x`, and retire the `v0.3` branch after 2027-05-05.
+- [x] `v1.0.0`, which becomes the latest release, so unpinned sites build with it at their next push (2026-12-09).
+- [x] docs-platform: the three registry entries' `v1.0.0-rc.3` pins removed, so each site follows the latest release
+  (2026-12-09).
+- [x] docs-platform: the site pipeline's pip install for `v0.x` removed, now that no site pins one; the registry
+  refuses `v0.x` tags and `mkdocs.yml` (2026-12-09).
+- [ ] Retire the `v0.3` branch after 2027-05-05 ([Retire the v0.3 line](runbook.md#retire-the-v03-line)).
 
 ## Risks
 
 | Risk | Mitigation |
 | --- | --- |
 | Starlight is still 0.x, and a minor release can change what an override relies on | the lockfile pins it; components take Starlight's props and route data, not its markup; each upgrade is a pull request that builds the examples and compares screenshots |
-| Material's fixes end on 2027-05-05 | Step 2 ends in March, and `v0.3.x` fixes the live sites until then |
+| Material's fixes end on 2027-05-05 | every site moved to `v1` by 2026-12-09, and the `v0.3` branch is retired after that date |
 | Search needs WebAssembly | the policy allows compiling WebAssembly only; pages still cannot hold scripts |
 | Full page loads replace instant navigation | the chat panel reloads its conversation from OrcaSonar's history |
 | A Node.js toolchain brings many dependencies | the lockfile, the release age, no install scripts, and `pnpm audit` |
