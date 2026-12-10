@@ -212,7 +212,7 @@ both this policy and the role allow:
 
 From `infrastructure/toolchain/sites-pipeline.ts` in docs-platform (`INSTALL_TOOLKIT_RELEASE`). Each step runs on
 CodeBuild's `standard:7.0` image with Node.js 24. It first refuses a `TOOLKIT_REF` that is not a release tag or a full
-commit, then clones it into `$TOOLKIT_DIR` and installs it: `v1.0.0` and later only, since 2026-12-09.
+commit, then clones it into `$TOOLKIT_DIR` and installs it: `v1.0.0` and later only, since 2026-12-10.
 
 ```sh
 git clone --quiet https://github.com/umccr/docs-toolkit.git "$TOOLKIT_DIR"

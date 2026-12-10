@@ -195,7 +195,7 @@ release back, follow umccr/docs-platform's runbook,
   takes the next major version and a migration note; fixes and compatible additions take the next patch.
 - Fixes for the Python toolkit are `v0.3.x` releases from the `v0.3` branch until 2027-05-05, made the same way with
   its own `CONTRIBUTING.md`; none is ever latest. docs-platform builds no site with one: its site pipeline has
-  installed `v1.0.0` and later only since 2026-12-09. After 2027-05-05 the branch is retired
+  installed `v1.0.0` and later only since 2026-12-10. After 2027-05-05 the branch is retired
   ([runbook](docs/runbook.md#retire-the-v03-line)).
 - docs-platform's registry takes `latest`, a release tag from `v1.0.0` or a full commit SHA as a site's `toolkitRef`,
   never a branch, which would build sites with code nobody released.
