@@ -47,7 +47,7 @@ git clone --bare git@github.com:umccr/docs-toolkit.git docs-toolkit/.git
 cd docs-toolkit
 git config remote.origin.fetch '+refs/heads/*:refs/remotes/origin/*' && git fetch origin
 git worktree add main main
-git worktree add v0.3 v0.3                                   # the Python toolkit, for v0.3.x fixes and make compare
+git worktree add v0.3 v0.3                                   # the Python toolkit: v0.3.x fixes and make compare
 git worktree add fix-something -b fix/something origin/main  # a folder per branch, named after it
 ```
 
@@ -194,9 +194,11 @@ release back, follow umccr/docs-platform's runbook,
   version. From then on, a change that could break an existing site, such as a contract rule or a removed syntax,
   takes the next major version and a migration note; fixes and compatible additions take the next patch.
 - Fixes for the Python toolkit are `v0.3.x` releases from the `v0.3` branch until 2027-05-05, made the same way with
-  its own `CONTRIBUTING.md`. A site builds with one only when docs-platform's registry pins it: none is ever latest.
-- docs-platform's registry takes `latest`, a release tag or a full commit SHA as a site's `toolkitRef`, never a
-  branch, which would build sites with code nobody released.
+  its own `CONTRIBUTING.md`; none is ever latest. docs-platform builds no site with one: its site pipeline has
+  installed `v1.0.0` and later only since 2026-12-09. After 2027-05-05 the branch is retired
+  ([runbook](docs/runbook.md#retire-the-v03-line)).
+- docs-platform's registry takes `latest`, a release tag from `v1.0.0` or a full commit SHA as a site's `toolkitRef`,
+  never a branch, which would build sites with code nobody released.
 
 ## Repository settings
 
@@ -206,7 +208,10 @@ An organisation owner sets these:
   - **`main`**: require a pull request with one approval, and the `ci` checks to pass ("Types, tests and sites",
     "Workflows and secrets"); block force pushes and deletion.
   - **`v*` tags**: only the platform owners may create them, and nobody may update or delete one. A new tag's release
-    reaches every site that pins none, and a moved tag would change a release that sites already build with.
+    reaches every site that pins none, and a moved tag would change a release that sites already build with. This
+    takes two rulesets, because a ruleset's bypass list covers all of its rules: `v-tags-create` restricts creations,
+    with the platform owners as its bypass list; `v-tags-immutable` restricts updates and deletions and blocks force
+    pushes, with no bypass list.
 - **Release immutability**, under **Settings → General → Releases**, before the first release: each release then
   locks its tag. It covers only releases made after it is on.
 - **Secret scanning, push protection and Dependabot alerts**, and private vulnerability reporting.

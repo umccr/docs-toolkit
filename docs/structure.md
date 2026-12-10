@@ -204,32 +204,27 @@ both this policy and the role allow:
 | `.github/workflows/ci.yml` | two jobs on every pull request and push to `main` ([Tests and CI](tech.md#tests-and-ci)) |
 | `.github/workflows/release.yml` | the GitHub release for each `v*` tag ([The tag system](runbook.md#the-tag-system)) |
 | Tags and releases | tags `v0.2.0` to `v0.3.3`, `v1.0.0-rc.1` to `v1.0.0-rc.3`, and `v1.0.0`; `v0.3.2`, `v0.3.3` and `v1.0.0`, the latest, have GitHub releases, `v1.0.0-rc.1` and `v1.0.0-rc.3` pre-releases, and `v1.0.0-rc.2`, which the release workflow refused, none |
-| The `v0.3` branch | the Python toolkit, for `v0.3.x` fixes until every site has moved |
+| The `v0.3` branch | the Python toolkit, for `v0.3.x` fixes until 2027-05-05; no site builds with it ([Retire the v0.3 line](runbook.md#retire-the-v03-line)) |
 | `https://github.com/umccr/docs-toolkit/releases/latest` | redirects to the latest release, which docs-platform reads to resolve `latest` |
-| Rulesets | `protect-main` on `main`; none on tags yet ([Repository settings](runbook.md#repository-settings)) |
+| Rulesets | `protect-main` on `main`; `v-tags-create` and `v-tags-immutable` on `v*` tags ([Repository settings](runbook.md#repository-settings)) |
 
 ## How docs-platform runs the toolkit
 
 From `infrastructure/toolchain/sites-pipeline.ts` in docs-platform (`INSTALL_TOOLKIT_RELEASE`). Each step runs on
-CodeBuild's `standard:7.0` image with Node.js 24 and Python 3.12. It first refuses a `TOOLKIT_REF` that is not a release
-tag or a full commit, then clones it into `$TOOLKIT_DIR` and installs it by what the release holds:
+CodeBuild's `standard:7.0` image with Node.js 24. It first refuses a `TOOLKIT_REF` that is not a release tag or a full
+commit, then clones it into `$TOOLKIT_DIR` and installs it: `v1.0.0` and later only, since 2026-12-09.
 
 ```sh
 git clone --quiet https://github.com/umccr/docs-toolkit.git "$TOOLKIT_DIR"
 git -C "$TOOLKIT_DIR" checkout --quiet "$TOOLKIT_REF"
-if [ -f "$TOOLKIT_DIR/pnpm-lock.yaml" ]; then
-  # v1.0.0 on: the lockfile's packages, with the pnpm package.json names, and umccr-docs on the path
-  export COREPACK_ENABLE_DOWNLOAD_PROMPT=0
-  (cd "$TOOLKIT_DIR" && corepack pnpm install --frozen-lockfile --reporter=append-only)
-  printf '#!/bin/sh\nexec node %s/scripts/cli.ts "$@"\n' "$TOOLKIT_DIR" > "$TOOLKIT_BIN/umccr-docs"
-  chmod +x "$TOOLKIT_BIN/umccr-docs"
-elif [ -f "$TOOLKIT_DIR/requirements/build.txt" ]; then
-  # v0.x: the hash-pinned engine and the package, with pip
-  python -m pip install --quiet --require-hashes --no-deps -r "$TOOLKIT_DIR/requirements/build.txt"
-  python -m pip install --quiet --no-deps "$TOOLKIT_DIR"
-else
-  exit 1   # a ref before v0.2.0
+if [ ! -f "$TOOLKIT_DIR/pnpm-lock.yaml" ]; then
+  exit 1   # older than v1.0.0, such as a v0.x release
 fi
+# the lockfile's packages, with the pnpm package.json names, and umccr-docs on the path
+export COREPACK_ENABLE_DOWNLOAD_PROMPT=0
+(cd "$TOOLKIT_DIR" && corepack pnpm install --frozen-lockfile --reporter=append-only)
+printf '#!/bin/sh\nexec node %s/scripts/cli.ts "$@"\n' "$TOOLKIT_DIR" > "$TOOLKIT_BIN/umccr-docs"
+chmod +x "$TOOLKIT_BIN/umccr-docs"
 umccr-docs --version
 ```
 
@@ -246,6 +241,6 @@ umccr-docs export-kb --slug "$SLUG" --config "$CONFIG_PATH" --commit "$COMMIT" -
 umccr-docs publish site --slug "$SLUG" --role-arn "$PUBLISHER_ROLE_ARN" --release "$RELEASE" --documents kb
 ```
 
-`CONFIG_PATH` is the registry's `configPath`: `docs-site.yml` for a site on `v1`, `mkdocs.yml` for one on `v0.x`. These
+`CONFIG_PATH` is the registry's `configPath`, a `docs-site.yml`. These
 commands, their options and the `UMCCR_DOCS_*` variables are an interface between the two repositories
 ([Change these together](tech.md#change-these-together)).

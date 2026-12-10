@@ -16,7 +16,8 @@ pnpm umccr-docs serve --config ../my-site/docs-site.yml   # http://localhost:432
 ```
 
 `curl -fsS -o /dev/null -w '%{redirect_url}\n' https://github.com/umccr/docs-toolkit/releases/latest` prints the
-latest release. A site still on `v0.3.x` previews with that release's Python toolkit, as its README says.
+latest release. No site builds with `v0.3.x` any more: a repository with a `mkdocs.yml` moves first, as the next
+answer says.
 
 ### My repository has a `mkdocs.yml`. How do I move it to `docs-site.yml`?
 
@@ -97,7 +98,7 @@ A higher version is already released, or the tag has a suffix, which makes it a 
 ### How do I hold a site back, or roll a release back?
 
 Pin the site's `toolkitRef` in docs-platform to hold it back. Mark the previous release Latest to move every unpinned
-site back at its next push. A site that moved to `v1` needs its `mkdocs.yml` back to build with `v0.x`
+site back at its next push. Neither can go back to `v0.x`, which docs-platform no longer installs
 ([Runbook](runbook.md#roll-back-a-release)).
 
 ### Can I move or delete a tag?
